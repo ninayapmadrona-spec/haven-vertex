@@ -1,4 +1,4 @@
-import { Quote, Linkedin, ExternalLink } from "lucide-react";
+import { Quote } from "lucide-react";
 import { PageHero } from "./PageHero";
 import { useTestimonialsSection } from "@/lib/sanity/hooks";
 import { getEmbedUrl } from "@/lib/video";
@@ -67,16 +67,6 @@ const TestimonialCard = ({ item }: { item: TestimonialItem }) => {
             <Quote className="w-8 h-8 text-lavender-deep/30 mb-3" />
           )}
           {item.linkedinText && <p className="text-foreground leading-relaxed flex-1">{item.linkedinText}</p>}
-          {item.linkedinUrl && (
-            <a
-              href={item.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-lavender-deep hover:text-lavender-deep/80 transition-smooth"
-            >
-              <Linkedin className="w-3.5 h-3.5" /> View on LinkedIn <ExternalLink className="w-3 h-3" />
-            </a>
-          )}
         </>
       )}
 
