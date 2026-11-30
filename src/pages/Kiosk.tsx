@@ -8,6 +8,7 @@ import { FairyDust } from "@/components/site/FairyDust";
 import "@/components/site/home.css";
 import { TERMS, applyTerm, ADDON_PRICE, PACKAGE_INCLUDES, EXTRA_HOUR, MIN_MONTHLY, HOUR_PACKS, CURRENCIES, type TermId } from "@/lib/pricing";
 import "./kiosk.css";
+import { trackLead } from "@/lib/track";
 
 type Item = { id: string; c: string; t: string; d: string; p?: number; single?: boolean; b?: string; pack?: boolean };
 const CATS = [
@@ -115,6 +116,7 @@ const Kiosk = () => {
       }),
     }).then((r) => r.json()).then((j) => {
       if (!(j.success === true || j.success === "true")) throw new Error(j.message);
+      trackLead("kiosk");
       setSentTo(form.name.trim().split(/\s+/)[0]);
     }).catch(() => setErr("Couldn't send your plan. Please email hello@havenvertex.com instead.")).finally(() => setSending(false));
   };

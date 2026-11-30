@@ -10,6 +10,7 @@ import { Mail, Linkedin, MapPin, CheckCircle2 } from "lucide-react";
 import { useFinalCtaContact } from "@/lib/sanity/hooks";
 import { openCalendly, useCalendly } from "@/lib/calendly";
 import { PageHero } from "./PageHero";
+import { trackLead } from "@/lib/track";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
@@ -52,6 +53,7 @@ export const Contact = () => {
       .then((r) => r.json())
       .then((json) => {
         if (!(json.success === true || json.success === "true")) throw new Error(json.message);
+        trackLead("contact");
         const first = data.name.trim().split(/\s+/)[0] || "";
         setSentTo(first.charAt(0).toUpperCase() + first.slice(1));
         setForm({ name: "", email: "", business: "", service: "", message: "" });

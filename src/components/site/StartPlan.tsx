@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { isWaitlist } from "@/lib/availability";
 import { TERMS, CURRENCIES, applyTerm, type TermId } from "@/lib/pricing";
+import { trackLead } from "@/lib/track";
 
 const KEY = (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) || "f05e4f0f-cbb4-45ca-9f3b-193145b7fe3c";
 
@@ -40,6 +41,7 @@ export const StartPlan = ({ plan, price, className, children, build, pack }: Pro
       }),
     }).then((r) => r.json()).then((j) => {
       if (!(j.success === true || j.success === "true")) throw new Error(j.message);
+      trackLead(pack ? "hour_pack" : build ? "website_build" : "invoice_request");
       setState("done");
     }).catch(() => { setErr("Couldn't send your request. Please email hello@havenvertex.com instead."); setState("idle"); });
   };
