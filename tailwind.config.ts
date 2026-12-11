@@ -12,9 +12,11 @@ export default {
     },
     extend: {
       fontFamily: {
-        serif: ['"Gloock"', 'Georgia', 'serif'],
-        sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
-        mono: ['"DM Mono"', 'ui-monospace', 'monospace'],
+        // Headings: Plus Jakarta Sans. Kept under the "serif" key so every
+        // existing font-serif heading class picks it up.
+        serif: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        mono: ['"Inter"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

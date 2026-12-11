@@ -5,62 +5,45 @@
   "pages": [
     {
       "path": "/",
-      "title": "Website Creation, Management & Virtual Assistant | Haven Vertex",
-      "description": "Website creation, management and virtual assistant support for businesses in Australia, the UK, Netherlands, USA & Canada. WordPress, Wix, Squarespace, Duda.",
-      "h1": "Website Creation, Management & Virtual Marketing Assistance for Growing Businesses",
-      "intro": "Haven Vertex keeps your website updated, your content organised and your business running smoothly, without the cost of a full-time employee. 12+ years of experience supporting Australian businesses.",
+      "title": "Website Design, Website Care & Local SEO | Haven Vertex",
+      "description": "Website design, ongoing website care and local SEO for established businesses and boutique agencies in Australia, the UK, the US, Canada and the Netherlands.",
+      "h1": "Your website, handled properly.",
+      "intro": "Design, ongoing care and local SEO for established businesses and boutique agencies. One senior specialist. No account managers, no ticket queues, no guesswork.",
       "priority": "1.0",
-      "ogTitle": "Website Creation, Management & Virtual Marketing Assistance | Haven Vertex",
-      "ogDescription": "Website creation, website management and virtual marketing assistance for businesses in Australia, the UK, Netherlands, USA & Canada. WordPress, Wix, Squarespace & Duda."
+      "ogTitle": "Haven Vertex | Website Design, Care & Local SEO",
+      "ogDescription": "One senior specialist for website design, ongoing care and local SEO. WordPress, Wix Studio, Squarespace, Shopify and Duda."
     },
     {
       "path": "/about",
-      "title": "About Nina Madrona | Website Manager | Haven Vertex",
-      "description": "Meet Nina Madrona, founder of Haven Vertex. 12+ years of website management and digital support for Australian businesses, agencies and entrepreneurs.",
-      "h1": "Your Reliable Website Manager & Digital Support Partner",
-      "intro": "I'm Nina Madrona, founder of Haven Vertex. For more than 12 years I've helped businesses stay organised, professional and visible online.",
+      "title": "About Nina Madrona | Founder of Haven Vertex",
+      "description": "Nina Madrona brings 12+ years in digital, including 4+ years inside an Australian digital marketing agency, to website design, care and local SEO.",
+      "h1": "Senior website care, from one dedicated specialist.",
+      "intro": "I'm Nina Madrona. For 12+ years I've designed, managed and improved websites for businesses that can't afford for theirs to go wrong.",
       "priority": "0.8"
     },
     {
       "path": "/services",
-      "title": "Website Management & Virtual Assistant Services | Haven Vertex",
-      "description": "Website management, maintenance, SEO and virtual assistant packages for WordPress, Wix, Squarespace and Duda sites. Serving Australia, UK, Netherlands, USA & Canada.",
-      "h1": "Support Tailored To Your Business",
-      "intro": "Clear, dependable website management and virtual assistant packages designed around the way your business works.",
+      "title": "Website Care Plans, Design & Local SEO Packages | Haven Vertex",
+      "description": "Flat monthly website care and local SEO retainers from $500 USD a month, custom website design from $1,200 and a one-off Website & SEO Audit.",
+      "h1": "Services & packages",
+      "intro": "Flat monthly retainers and fixed-price projects. You know what you're getting, what it costs and when it will be done.",
       "priority": "0.9"
     },
     {
       "path": "/portfolio",
       "title": "Website Management Portfolio & Experience | Haven Vertex",
-      "description": "Website projects for Australian solar and battery businesses, including Satellite Solar and TT New Energy, built on Wix and Squarespace.",
+      "description": "Website design and management for Australian solar and battery businesses, including Satellite Solar and TT New Energy, built on Wix and Squarespace.",
       "h1": "Recent Projects & Experience",
       "intro": "Managing and maintaining business websites across multiple industries. Samples available on request.",
       "priority": "0.6"
     },
     {
-      "path": "/testimonials",
-      "title": "Client Testimonials | Haven Vertex",
-      "description": "Read what clients say about working with Haven Vertex for website management, content publishing and virtual assistant support.",
-      "h1": "Client Testimonials",
-      "intro": "Reviews from businesses supported by Haven Vertex.",
-      "priority": "0.5"
-    },
-    {
       "path": "/contact",
-      "title": "Contact Haven Vertex | Book a Free Discovery Call",
-      "description": "Book a free discovery call with Haven Vertex for website management and virtual assistant support. Flexible hours across Australia, UK, Netherlands, USA & Canada.",
-      "h1": "Let's Start The Conversation",
-      "intro": "Tell me about your business, your goals and where you need support. I typically respond within 1-2 business days.",
+      "title": "Book a Fit Call | Haven Vertex",
+      "description": "Tell me about your website and goals, then book a free 10-minute fit call with Haven Vertex. Website design, care and local SEO.",
+      "h1": "Let's talk about your website.",
+      "intro": "A short, no-pressure fit call. Tell me where your website is now and where you want it to be.",
       "priority": "0.8"
-    },
-    {
-      "path": "/kiosk",
-      "title": "Build Your Support Plan | Haven Vertex Kiosk",
-      "description": "Tap to build a website management and virtual assistant plan, see starting prices and book a free call with Haven Vertex.",
-      "h1": "Build your website support plan",
-      "intro": "Tap what you need and see the starting price.",
-      "priority": "0.3",
-      "noindex": true
     }
   ]
 }

@@ -66,12 +66,24 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-        font-size: 17px;
+    font-size: 17px;
+    line-height: 1.65;
   }
 
-  h1, h2, h3, h4 {
-    @apply font-serif tracking-tight font-normal;
+  /* Headings: Plus Jakarta Sans, bold, tight tracking. Body/buttons: Inter. */
+  h1, h2 {
+    @apply font-serif;
+    font-weight: 700;
+    letter-spacing: -0.022em;
   }
+  h3, h4 {
+    @apply font-serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .font-serif { font-weight: 600; letter-spacing: -0.02em; }
+  h1.font-serif, h2.font-serif { font-weight: 700; letter-spacing: -0.022em; }
+  button, .hv-pill, .pv-btn { font-family: "Inter", system-ui, sans-serif; }
 }
 
 @layer utilities {

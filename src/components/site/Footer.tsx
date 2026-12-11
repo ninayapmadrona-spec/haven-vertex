@@ -4,7 +4,6 @@ const links = [
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Portfolio" },
-  { to: "/testimonials", label: "Testimonials" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -15,8 +14,8 @@ export const Footer = () => (
     <div className="container flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
       <div>
         <p className="font-serif text-2xl">Haven Vertex</p>
-        <p className="text-xs text-muted-foreground mt-1">Website Management • Virtual Assistance • Digital Support</p>
-        <p className="text-xs text-muted-foreground mt-1">Serving Australia, UK, Netherlands, USA &amp; Canada</p>
+        <p className="text-xs text-muted-foreground mt-1">Website Design • Website Care • Local SEO</p>
+        <p className="text-xs text-muted-foreground mt-1">Working with businesses in Australia, the UK, the US, Canada and the Netherlands.</p>
       </div>
       <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
         {links.map((l) => (

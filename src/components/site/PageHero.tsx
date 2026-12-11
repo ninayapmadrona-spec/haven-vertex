@@ -15,7 +15,7 @@ type Props = {
   tall?: boolean;
 };
 
-export const PageHero = ({ eyebrow, title, accent, intro, note, srPrefix, children, footnote, tall }: Props) => {
+export const PageHero = ({ eyebrow, title, accent, intro, srPrefix, children, footnote, tall }: Props) => {
   const words = title.split(" ");
   const accentText = accent ?? words.slice(-2).join(" ");
   const idx = title.lastIndexOf(accentText);
@@ -43,7 +43,6 @@ export const PageHero = ({ eyebrow, title, accent, intro, note, srPrefix, childr
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
           {footnote && <p className="hv-hero-foot">{footnote}</p>}
         </div>
-        {note && <p className="hv-script hidden md:block">{note}</p>}
       </div>
       <Wave />
     </section>
