@@ -256,10 +256,10 @@ export const defaultPortfolioSection: PortfolioSectionContent = {
 };
 
 export const defaultFinalCtaContact: FinalCtaContactContent = {
-  ctaHeading: "Let's Simplify Your Workload",
+  ctaHeading: "Let's take the website off your to-do list.",
   ctaDescription:
-    "Whether you need website support, content management, or a dependable digital support specialist, Haven Vertex can help keep your business running efficiently.",
-  ctaButtonLabel: "Book A Free Discovery Call",
+    "Book a free 10-minute call. Tell me what's going on with your site, and I'll tell you honestly how I can help.",
+  ctaButtonLabel: "Book a free 10-min call",
   calendlyUrl: "https://zcal.co/i/Pip1z_aX",
   contactHeading: "Let's Start The Conversation",
   contactDescription:

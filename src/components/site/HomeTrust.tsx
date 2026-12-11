@@ -13,7 +13,7 @@ export const HomeTrust = () => (
 );
 
 export const HomeStats = () => (
-  <section className="hv hv-band" style={{ paddingTop: "8rem", paddingBottom: "8rem" }}>
+  <section className="hv hv-band hv-band-stats">
     <Wave flip />
     <Lavender className="text-lavender" style={{ width: 70, left: "1%", bottom: -10, opacity: 0.3 }} buds={10} />
     <div className="container relative z-10">
@@ -23,9 +23,9 @@ export const HomeStats = () => (
           <h2 className="font-serif text-4xl leading-[1.05] sm:text-5xl">Steady hands behind your website.</h2>
         </div>
         <div className="hv-stat-row">
-          <div className="hv-stat"><b>12+</b><span>Years supporting businesses</span></div>
-          <div className="hv-stat"><b>5</b><span>Countries served</span></div>
-          <div className="hv-stat"><b>$500</b><span>USD per month to start</span></div>
+          <div className="hv-stat"><b>12+</b><span>Years helping businesses online</span></div>
+          <div className="hv-stat"><b>200+</b><span>Websites updated and looked after</span></div>
+          <div className="hv-stat"><b>1</b><span>Person you deal with, start to finish</span></div>
         </div>
       </div>
     </div>

@@ -9,57 +9,47 @@ type Seg = { id: string; tab: string; stat: string; probs: [string, string][] };
 const SEGS: Seg[] = [
   {
     id: "owners", tab: "Business owners",
-    stat: "Around 1 in 4 small business owners say marketing is too complex or they do not have the time.",
+    stat: "Around 1 in 4 small business owners say marketing is too complex, or they simply don't have the time.",
     probs: [
-      ["You are unsure what to do first", "I pick the next sensible steps for your site and your Google presence, then do them."],
-      ["You have no time to update the website", "Hand it over. Changes go live within a business day."],
-      ["Past marketing brought no results", "Simple monthly reports show what is working, so you stop guessing."],
-      ["Your site is out of date and nobody owns it", "A monthly check keeps pages, forms, backups and plugins in order."],
-      ["You juggle several freelancers", "One dependable person for the website, content and admin."],
+      ["No time to update the website", "Send me the change. It's live within a business day."],
+      ["Not sure what to fix first", "I find the few things that matter most, then I do them."],
+      ["Juggling several freelancers", "One dependable person for your website, content and admin."],
     ],
   },
   {
-    id: "food", tab: "Restaurants and cafes",
+    id: "food", tab: "Restaurants & cafés",
     stat: "More than half of mobile visitors leave a page that takes over 3 seconds to load.",
     probs: [
-      ["The menu is a PDF or out of date", "A real, searchable menu page that matches what you serve today."],
-      ["The site is slow or awkward on phones", "Speed and mobile fixes, so hungry people do not give up."],
-      ["Hours or phone number are wrong online", "Your site and listings match, and are checked every month."],
-      ["Booking or ordering is hard to find", "One clear button to book or order, within seconds of landing."],
-      ["No time for specials and social posts", "Specials published, graphics made in Canva, posts scheduled."],
+      ["The menu is an old PDF", "A real menu page that matches what you're serving today."],
+      ["The site is slow on phones", "Speed and mobile fixes, so hungry people don't give up."],
+      ["Booking is hard to find", "One clear button to book or order, seconds after landing."],
     ],
   },
   {
-    id: "clubs", tab: "Clubs and RSLs",
-    stat: "Volunteer club administrators average around 14 unpaid hours a week.",
+    id: "clubs", tab: "Clubs & RSLs",
+    stat: "Volunteer club admins put in around 14 unpaid hours a week.",
     probs: [
-      ["Volunteers spend their nights on the website", "I take the updates, so volunteers can focus on members."],
-      ["Events, fixtures and results are out of date", "Weekly updates, so the site is where members look first."],
-      ["Sign-up and membership forms confuse people", "Clear forms with automatic replies, sent to the right person."],
-      ["News gets lost across email, Facebook and WhatsApp", "One simple flow: site, newsletter and socials say the same thing."],
-      ["The committee changes and nobody knows the logins", "Access documented and kept safe, with one steady point of contact."],
+      ["Volunteers spend their nights on the website", "I take the updates, so your volunteers can focus on members."],
+      ["Events and results are out of date", "Weekly updates, so members check the site first."],
+      ["News is scattered everywhere", "Your site, newsletter and socials all say the same thing."],
     ],
   },
   {
     id: "clinics", tab: "Clinics",
-    stat: "Nearly 60% of healthcare website visitors are on a phone.",
+    stat: "Nearly 60% of people visiting healthcare websites are on a phone.",
     probs: [
-      ["Patients cannot see how to book", "The same clear booking step on every page, for new and existing patients."],
-      ["Practitioner and service pages are thin", "Pages that answer what patients ask: who, what, where and what to expect."],
-      ["The site is hard to use on a phone", "A clean mobile layout with big, easy buttons."],
-      ["Location, hours and parking are unclear", "A page for each location with the details people need before they arrive."],
-      ["Front desk staff are buried in admin", "Inbox, scheduling and content tasks handled, with no patient records touched."],
+      ["Patients can't see how to book", "The same clear booking button on every page."],
+      ["The site is fiddly on a phone", "A clean mobile layout with big, easy buttons."],
+      ["Hours, location and parking are unclear", "Everything people need before they arrive, in one place."],
     ],
   },
   {
     id: "shops", tab: "Small shops",
-    stat: "48% of small business owners say they lack the time and resources to build a website.",
+    stat: "48% of small business owners say they lack the time to look after a website.",
     probs: [
-      ["Customers cannot find you on Google", "On-page and local SEO, so people nearby find your shop."],
+      ["Locals can't find you on Google", "Local SEO, so people nearby find your shop first."],
       ["Products and prices are out of date", "New products, photos and prices uploaded fast."],
-      ["No time for social posts and email", "Graphics, posts and newsletters made and scheduled for you."],
-      ["The store is slow or hard to buy from", "Speed and checkout checks on Shopify or WooCommerce."],
-      ["Ads cost too much", "Steady content and search work that keeps bringing visitors in."],
+      ["No time for posts and emails", "Graphics, posts and newsletters made and scheduled for you."],
     ],
   },
 ];
@@ -71,12 +61,12 @@ export const HomeProblems = () => {
   const url = contact.calendlyUrl;
 
   return (
-    <section className="hv hv-problems container py-16 lg:py-24" aria-labelledby="home-problems-heading">
-      <p className="hv-eyebrow">Does this sound like you?</p>
+    <section className="hv hv-problems container py-14 lg:py-24" aria-labelledby="home-problems-heading">
+      <p className="hv-eyebrow">Sound familiar?</p>
       <h2 id="home-problems-heading" className="max-w-[20ch] text-balance font-serif text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
         The website problems that <em style={{ fontStyle: "normal", opacity: 0.55 }}>cost you customers</em>.
       </h2>
-      <p className="mt-4 max-w-[60ch] text-lg text-muted-foreground">Pick your type of business. Here is what usually goes wrong, and what I do about it.</p>
+      <p className="mt-4 max-w-[60ch] text-lg text-muted-foreground">Pick your business. Here's what usually goes wrong, and how I fix it.</p>
 
       <div className="hv-ptabs" role="tablist" aria-label="Type of business">
         {SEGS.map((s, k) => (
@@ -104,7 +94,7 @@ export const HomeProblems = () => {
         <Link to="/services" className="font-semibold text-primary underline underline-offset-4">See services and prices</Link>
       </div>
       <p className="hv-psrc">
-        Figures from <a href="https://www.owner.com/blog/common-restaurant-website-mistakes" target="_blank" rel="noopener noreferrer">Owner.com</a>, <a href="https://www.brightlocal.com/research/smb-report-who-owns-marketing/" target="_blank" rel="noopener noreferrer">BrightLocal</a>, <a href="https://unlockhealth.com/?p=3937" target="_blank" rel="noopener noreferrer">Unlock Health</a>, <a href="https://tidyhq.com/blog/sport-administration-is-broken" target="_blank" rel="noopener noreferrer">TidyHQ</a> and <a href="https://smallbusinessmajority.org/sites/default/files/research-reports/small-businesses-face-obstacles-opportunities-growing-online-presence.pdf" target="_blank" rel="noopener noreferrer">Small Business Majority</a>. Several are US studies.
+        Figures from <a href="https://www.owner.com/blog/common-restaurant-website-mistakes" target="_blank" rel="noopener noreferrer">Owner.com</a>, <a href="https://www.brightlocal.com/research/smb-report-who-owns-marketing/" target="_blank" rel="noopener noreferrer">BrightLocal</a>, <a href="https://unlockhealth.com/?p=3937" target="_blank" rel="noopener noreferrer">Unlock Health</a>, <a href="https://tidyhq.com/blog/sport-administration-is-broken" target="_blank" rel="noopener noreferrer">TidyHQ</a> and <a href="https://smallbusinessmajority.org/sites/default/files/research-reports/small-businesses-face-obstacles-opportunities-growing-online-presence.pdf" target="_blank" rel="noopener noreferrer">Small Business Majority</a>. Some are US studies.
       </p>
     </section>
   );

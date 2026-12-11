@@ -241,3 +241,66 @@
 .hv-avail i{width:9px;height:9px;border-radius:99px;background:#7be0a8;box-shadow:0 0 0 4px rgba(123,224,168,.2)}
 .hv-avail[data-status="waitlist"] i{background:#f2b46d;box-shadow:0 0 0 4px rgba(242,180,109,.2)}
 .hv-fan{overflow-x:clip}
+
+/* ---- 2026-12 content + phone refresh ---- */
+.hv-eyebrow-ink{color:#6c3fc7}
+.hv-eyebrow-ink::after{background:rgba(108,63,199,.35)}
+.hv-hero-foot{display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;font:500 12px "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,238,255,.7)}
+.hv-hero-foot span{display:inline-flex;align-items:center;gap:8px}
+.hv-hero-foot span::before{content:"";width:6px;height:6px;border-radius:50%;background:#CDB4F7}
+.hv-band-stats{padding-top:8rem;padding-bottom:8rem}
+.hv-acc-body h3{font-size:clamp(22px,3vw,32px);line-height:1.15;margin:0 0 8px;max-width:26ch}
+.hv-svc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:24px}
+.hv-kiosk-link{display:flex;align-items:center;gap:14px;padding:14px 16px 14px 20px;border-radius:18px;border:1.5px dashed rgba(108,63,199,.45);color:var(--hv-ink);text-decoration:none;font-size:15px;line-height:1.4;max-width:460px;transition:background .3s,border-color .3s}
+.hv-kiosk-link:hover{background:rgba(108,63,199,.08);border-color:#6c3fc7}
+.hv-kiosk-link i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--hv-lilac);color:var(--hv-plum);font-style:normal;font-weight:700}
+.hv-meet-h{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--hv-muted);margin:6px 0 8px}
+.hv-meet-list{list-style:none;margin:0;padding:0}
+.hv-meet-list li{display:grid;gap:4px;padding:18px 0;border-top:1px solid var(--hv-line)}
+.hv-meet-list li:last-child{border-bottom:1px solid var(--hv-line)}
+.hv-meet-list b{font-weight:400;font-size:24px;color:var(--hv-ink)}
+.hv-meet-list span{color:var(--hv-muted);line-height:1.55}
+
+@media (max-width:760px){
+  /* hero: less dead space above the fold */
+  .hv-hero{padding:7.5rem 0 7.5rem}
+  .hv-hero-tall{padding-bottom:8.5rem}
+  .hv-hero-title{font-size:clamp(38px,10.5vw,48px)}
+  .hv-hero-intro{font-size:17px;margin-top:18px}
+  .hv-pill{height:48px;padding:0 22px;font-size:15px}
+  /* business tabs: one swipeable row instead of four wrapped rows */
+  .hv-ptabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:24px -1rem 0;padding:2px 1rem 6px;scroll-snap-type:x proximity}
+  .hv-ptabs::-webkit-scrollbar{display:none}
+  .hv-ptabs button{flex:none;white-space:nowrap;padding:9px 16px;font-size:14px;scroll-snap-align:start}
+  .hv-prow{padding:16px 2px;gap:6px}
+  .hv-prow h3{font-size:20px}
+  .hv-prow p{font-size:15px}
+  .hv-pstat{font-size:15px;padding:14px 16px}
+  /* service rows: no ghost word colliding with the title */
+  .hv-accs{margin-top:28px;gap:8px}
+  .hv-acc>button{padding:18px 20px;min-height:0}
+  .hv-acc-t{font-size:22px;padding-right:0}
+  .hv-acc-tag{font-size:11px}
+  .hv-acc-big{display:none}
+  .hv-acc-body>div{padding:0 20px}
+  .hv-acc[data-open="true"] .hv-acc-body>div{padding:0 20px 22px}
+  .hv-acc-body h3{font-size:22px}
+  .hv-kiosk-link{max-width:none;width:100%}
+  /* stats: one tidy row */
+  .hv-band-stats{padding-top:6rem;padding-bottom:6rem}
+  .hv-band .hv-wave{height:60px}
+  .hv-stat-row{grid-template-columns:repeat(3,1fr);gap:0}
+  .hv-stat{padding:0 10px;border-left:1px solid rgba(244,238,255,.2)}
+  .hv-stat:first-child{padding-left:0;border-left:0}
+  .hv-stat b{font-size:34px}
+  .hv-stat span{font-size:12.5px;line-height:1.35;display:block;margin-top:4px}
+  /* work fan + steps: tighter */
+  .hv-fan{height:225px;margin-top:28px}
+  .hv-steps{gap:10px;margin-top:28px}
+  .hv-step{padding:20px 22px;min-height:0;gap:6px;border-radius:1.2rem}
+  .hv-step h3{font-size:24px}
+  .hv-meet-list b{font-size:21px}
+  .hv-meet-list li{padding:14px 0}
+}
+.hv-band-cta{padding-top:9rem;padding-bottom:8rem}
+@media (max-width:760px){.hv-band-cta{padding-top:6.5rem;padding-bottom:6rem}}

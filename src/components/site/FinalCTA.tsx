@@ -8,7 +8,7 @@ export const FinalCTA = () => {
   const { content } = useFinalCtaContact();
 
   return (
-    <section className="hv hv-band" style={{ paddingTop: "9rem", paddingBottom: "8rem" }}>
+    <section className="hv hv-band hv-band-cta">
       <Wave flip />
       <div className="hv-deco" aria-hidden="true">
         <Lavender className="text-lavender" style={{ width: 110, right: "14%", bottom: -20, opacity: 0.6 }} />

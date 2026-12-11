@@ -1,25 +1,30 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { setViewMode } from "@/lib/viewMode";
 import "./home.css";
 
 const items = [
-  { big: "WEB", title: "Website management", tag: "FROM $500 USD / MONTH", blurb: "Monthly updates, fixes, speed, security and SEO across Wix, Squarespace, Duda and WordPress.", head: ["Websites that stay ", "fresh", " and fast."], text: "Your site is checked, updated and sped up every month, with backups and SEO included.", chips: ["Updates", "SEO", "Speed", "Backups"] },
-  { big: "AUTO", title: "Automation", tag: "CONNECT", blurb: "Forms, emails, bookings and CRM steps connected so enquiries never slip through.", head: ["Enquiries that ", "answer", " themselves."], text: "Every form submission triggers a reply, a calendar link and a CRM entry without you lifting a finger.", chips: ["Forms", "Email", "Calendly", "CRM"] },
-  { big: "SEO", title: "Content and marketing", tag: "ELEVATE", blurb: "Pages, posts and graphics that keep the site and socials consistent.", head: ["Content that ", "sounds", " like you."], text: "Pages, posts and graphics made to match your brand and published on a steady rhythm.", chips: ["Pages", "Blog", "Social", "Graphics"] },
-  { big: "VA", title: "Virtual assistance", tag: "SUPPORT", blurb: "Inbox, scheduling and admin handled so your day stays clear.", head: ["An extra pair of ", "capable", " hands."], text: "Inbox, scheduling and admin handled in hours that overlap with your time zone.", chips: ["Inbox", "Calendar", "Admin", "Reports"] },
+  { big: "WEB", title: "Website care", tag: "Updates · fixes · speed · backups", head: ["A website that stays ", "fresh", " and fast."], text: "New prices, photos, events and pages go live quickly. Every month I check links, forms, speed and backups, so problems get fixed before customers notice.", chips: ["Wix", "Squarespace", "WordPress", "Duda"] },
+  { big: "SEO", title: "Get found on Google", tag: "SEO · local search · reports", head: ["Show up when locals ", "search", " for you."], text: "On-page and local SEO on every page I touch, plus a short monthly report in plain English so you can see what's working.", chips: ["On-page SEO", "Local SEO", "Search Console", "GA4"] },
+  { big: "AUTO", title: "Bookings & enquiries", tag: "Forms · emails · CRM", head: ["Enquiries that ", "answer", " themselves."], text: "Forms, booking links, welcome emails and CRM steps connected, so every enquiry gets a reply and nothing slips through.", chips: ["Forms", "Booking", "Email", "CRM"] },
+  { big: "POST", title: "Content & social", tag: "Blogs · graphics · newsletters", head: ["Content that ", "sounds", " like you."], text: "Blog posts, newsletters, Canva graphics and social posts made to match your brand and published on a steady rhythm.", chips: ["Blog", "Newsletter", "Canva", "Social"] },
+  { big: "VA", title: "Admin support", tag: "Inbox · calendar · research", head: ["An extra pair of ", "capable", " hands."], text: "Inbox, scheduling, research and the small jobs that eat your day, handled during hours that overlap with yours.", chips: ["Inbox", "Calendar", "Research", "Admin"] },
 ];
 
 export const HomeServices = () => {
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="hv container py-20 lg:py-28" aria-labelledby="home-services-heading">
-      <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-        <h2 id="home-services-heading" className="max-w-[16ch] text-balance font-serif text-4xl leading-[1.04] sm:text-5xl lg:text-6xl">
-          Website management, <em style={{ fontStyle: "normal", opacity: 0.55 }}>maintenance</em> and virtual assistant support.
-        </h2>
+    <section className="hv container py-14 lg:py-28" aria-labelledby="home-services-heading">
+      <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+        <div>
+          <p className="hv-eyebrow hv-eyebrow-ink">What I do</p>
+          <h2 id="home-services-heading" className="max-w-[14ch] text-balance font-serif text-4xl leading-[1.04] sm:text-5xl lg:text-6xl">
+            What I take <em style={{ fontStyle: "normal", opacity: 0.55 }}>off your plate</em>.
+          </h2>
+        </div>
         <p className="max-w-[52ch] text-lg leading-relaxed text-muted-foreground">
-          Most small businesses do not need an agency. They need someone dependable who knows their site, answers quickly and fixes things before customers notice. That is the job: ongoing website maintenance, content publishing and SEO support for WordPress, Wix, Squarespace and Duda, plus the admin that keeps your business moving. Flexible hours overlap with your time zone.
+          You don't need a big agency. You need someone dependable who knows your site, replies quickly and fixes things before customers notice. That's me: website management and maintenance for WordPress, Wix, Squarespace and Duda, plus SEO, content and admin support.
         </p>
       </div>
 
@@ -35,7 +40,7 @@ export const HomeServices = () => {
               </button>
               <div id={`hv-acc-${k}`} className="hv-acc-body" role="region" aria-label={s.title}>
                 <div>
-                  <h4 className="font-serif">{s.head[0]}<em style={{ fontStyle: "normal", opacity: 0.7 }}>{s.head[1]}</em>{s.head[2]}</h4>
+                  <h3 className="font-serif">{s.head[0]}<em style={{ fontStyle: "normal", opacity: 0.7 }}>{s.head[1]}</em>{s.head[2]}</h3>
                   <p>{s.text}</p>
                   <div className="hv-chips">{s.chips.map((c) => <span key={c}>{c}</span>)}</div>
                 </div>
@@ -44,9 +49,14 @@ export const HomeServices = () => {
           );
         })}
       </div>
-      <p className="mt-6 text-sm">
-        <Link to="/services" className="font-semibold text-primary underline underline-offset-4">See all services and pricing</Link>
-      </p>
+
+      <div className="hv-svc-foot">
+        <Link to="/services" className="font-semibold text-primary underline underline-offset-4">See packages and prices</Link>
+        <Link to="/kiosk" className="hv-kiosk-link" onClick={() => setViewMode("kiosk")}>
+          <span><b>Prefer tapping?</b> Build your plan on the kiosk and see the price as you go.</span>
+          <i aria-hidden="true">→</i>
+        </Link>
+      </div>
     </section>
   );
 };

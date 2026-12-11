@@ -11,10 +11,11 @@ type Props = {
   note?: string;
   srPrefix?: string;
   children?: ReactNode;
+  footnote?: ReactNode;
   tall?: boolean;
 };
 
-export const PageHero = ({ eyebrow, title, accent, intro, note, srPrefix, children, tall }: Props) => {
+export const PageHero = ({ eyebrow, title, accent, intro, note, srPrefix, children, footnote, tall }: Props) => {
   const words = title.split(" ");
   const accentText = accent ?? words.slice(-2).join(" ");
   const idx = title.lastIndexOf(accentText);
@@ -40,6 +41,7 @@ export const PageHero = ({ eyebrow, title, accent, intro, note, srPrefix, childr
           </h1>
           {intro && <p className="hv-hero-intro">{intro}</p>}
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+          {footnote && <p className="hv-hero-foot">{footnote}</p>}
         </div>
         {note && <p className="hv-script hidden md:block">{note}</p>}
       </div>
