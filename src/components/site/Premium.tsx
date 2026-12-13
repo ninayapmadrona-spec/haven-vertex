@@ -17,11 +17,11 @@ export const Ticks = ({ items }: { items: string[] }) => (
 );
 
 export const SectionHead = ({ eyebrow, title, lead, id }: { eyebrow?: string; title: string; lead?: string; id?: string }) => (
-  <>
+  <div className="pv-head">
     {eyebrow && <p className="pv-eyebrow">{eyebrow}</p>}
     <h2 id={id} className="pv-h2 font-serif">{title}</h2>
     {lead && <p className="pv-lead">{lead}</p>}
-  </>
+  </div>
 );
 
 export const CtaBand = ({ title, text, button = CALL_LABEL }: { title: string; text: string; button?: string }) => (

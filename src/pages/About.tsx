@@ -20,7 +20,7 @@ const AboutPage = () => (
     </PageHero>
 
     <section className="pv-sec" aria-labelledby="h-journey">
-      <div className="container grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <div className="container pv-2col">
         <SectionHead id="h-journey" eyebrow="My journey" title="12+ years of learning how websites actually work for a business" />
         <div className="pv-body">
           <p>I started out working directly with business owners, keeping their websites, content and online systems running. That gave me a habit I've never lost: I look at a website the way an owner does, judging it by the enquiries and bookings it brings in, not by how it looks in a portfolio.</p>
@@ -30,7 +30,7 @@ const AboutPage = () => (
     </section>
 
     <section className="pv-sec pv-sec-tint" aria-labelledby="h-agency">
-      <div className="container grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <div className="container pv-2col">
         <SectionHead id="h-agency" eyebrow="Behind the scenes" title="4+ years inside an Australian digital marketing agency" />
         <div className="pv-body">
           <p>For more than four years I've worked behind the scenes for an Australian digital marketing agency. I manage websites and content for clubs, hospitality venues and local businesses across the country. The agency and its clients stay confidential, but the experience shows in my work:</p>
@@ -45,7 +45,7 @@ const AboutPage = () => (
     </section>
 
     <section className="pv-sec" aria-labelledby="h-solo">
-      <div className="container grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <div className="container pv-2col">
         <SectionHead id="h-solo" eyebrow="Why I work solo" title="One person, on purpose" lead="Haven Vertex is small by design, and that's why it works." />
         <ul className="pv-points">
           <li><b>Faster.</b> Your request goes straight to the person doing the work. No briefing chain, no queue.</li>

@@ -73,7 +73,7 @@ const ServicesPage = () => {
       </PageHero>
 
       <section className="pv-sec" aria-labelledby="h-overview">
-        <div className="container grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+        <div className="container pv-2col">
           <SectionHead
             id="h-overview"
             eyebrow="Retainers"
