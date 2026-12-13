@@ -96,7 +96,7 @@ const Index = () => {
     image: `${siteUrl}/og-image.png`,
     description: seo.pages[0].description,
     email: "hello@havenvertex.com",
-    founder: { "@type": "Person", name: "Nina Madrona", jobTitle: "Founder, Website Designer & SEO Specialist" },
+    founder: { "@type": "Person", name: "Nina Ricci Y. Madrona", jobTitle: "Founder, Website Designer & SEO Specialist" },
     areaServed: ["Australia", "United Kingdom", "United States", "Canada", "Netherlands"].map((name) => ({ "@type": "Country", name })),
     sameAs: ["https://www.linkedin.com/company/haven-vertex"],
     knowsAbout: ["Website design", "Website redesign", "Website maintenance", "Local SEO", "On-page SEO", "Technical SEO", "AI SEO", "Generative Engine Optimisation (GEO)", "Answer Engine Optimisation (AEO)", "WordPress", "Wix Studio", "Squarespace", "Shopify", "Duda"],
@@ -214,7 +214,7 @@ const Index = () => {
           <div>
             <SectionHead id="h-founder" eyebrow="Founder spotlight" title="You work with me. Not a team you'll never meet." />
             <div className="pv-body mt-6">
-              <p>I'm Nina Madrona, founder of Haven Vertex. I've spent 12+ years in digital, including 4+ years behind the scenes at an Australian digital marketing agency, looking after websites for clubs, hospitality venues and renewable energy companies.</p>
+              <p>I'm Nina Ricci Y. Madrona, founder of Haven Vertex. I've spent 12+ years in digital, including 4+ years behind the scenes at an Australian digital marketing agency, looking after websites for clubs, hospitality venues and renewable energy companies.</p>
               <p>Haven Vertex is deliberately small. I take on a limited number of clients so each one gets senior-level attention, fast turnaround and someone who remembers the details.</p>
             </div>
             <Link to="/about" className="pv-btn pv-btn-ghost mt-2">More about Nina</Link>

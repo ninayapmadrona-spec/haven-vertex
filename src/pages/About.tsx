@@ -14,7 +14,7 @@ const AboutPage = () => (
       eyebrow="About Haven Vertex"
       title="Senior website care, from one dedicated specialist."
       accent="one dedicated specialist."
-      intro="I'm Nina Madrona. For 12+ years I've designed, managed and improved websites for businesses that can't afford for theirs to go wrong."
+      intro="I'm Nina Ricci Y. Madrona. For 12+ years I've designed, managed and improved websites for businesses that can't afford for theirs to go wrong."
     >
       <BookLink className="hv-pill" />
     </PageHero>
