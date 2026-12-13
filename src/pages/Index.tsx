@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { PageHero } from "@/components/site/PageHero";
 import { BookLink, CtaBand, SectionHead, Ticks } from "@/components/site/Premium";
 import seo from "@/lib/seo/pages.json";
+import ttImage from "@/assets/portfolio-tt-new-energy.webp";
+import ssImage from "@/assets/portfolio-satellite-solar.webp";
 
 const siteUrl = (import.meta.env.VITE_SITE_URL || seo.siteUrl).replace(/\/$/, "");
 
@@ -30,6 +32,49 @@ const pillars = [
     n: "03", title: "Local & On-Page SEO", link: "See SEO retainer",
     text: "Show up when people nearby search for what you do. Page-by-page optimisation, local signals and steady improvement you can measure.",
     items: ["Keyword and page optimisation", "Location and service pages that rank and convert", "Search Console and GA4 tracking with monthly reporting"],
+  },
+];
+
+type Work = { client: string; meta: string; platform: string; image?: string; alt?: string; url?: string; items: string[] };
+const work: Work[] = [
+  {
+    client: "TT New Energy",
+    meta: "Solar & Battery Distributor · Website Updates & Foundational SEO",
+    platform: "Squarespace",
+    image: ttImage,
+    alt: "TT New Energy website homepage showing WHES battery storage systems",
+    url: "https://www.ttnewenergy.com.au/",
+    items: [
+      "Website improvements, including a WHES battery landing page with brand-accurate styling",
+      "Refined buttons and enquiry paths, so visitors know exactly where to go next",
+      "An animated map showing the company's presence across Australian cities",
+      "One month of foundational on-page SEO: WHES-first page titles, descriptions and page structure",
+    ],
+  },
+  {
+    client: "Satellite Solar",
+    meta: "Solar Installer · Website Creation & Management",
+    platform: "Wix",
+    image: ssImage,
+    alt: "Satellite Solar website homepage with solar dashboard hero",
+    url: "https://www.satellitesolar.com.au/",
+    items: [
+      "A clean, logical site structure built on Wix",
+      "Responsive layouts that work smoothly on mobile and desktop",
+      "Clear enquiry paths from every key page",
+      "Product filtering and a solar savings calculator to help customers compare options",
+    ],
+  },
+  {
+    client: "Australian Hospitality & Club Venues",
+    meta: "Confidential Agency Work · Website Management & Local SEO",
+    platform: "Under NDA",
+    items: [
+      "4+ years managing live websites for Australian clubs and hospitality venues",
+      "Event, dining and promotion pages kept accurate and up to date",
+      "Local SEO and page updates delivered to agency standards and deadlines",
+      "Agency and venue names stay confidential",
+    ],
   },
 ];
 
@@ -107,14 +152,48 @@ const Index = () => {
                 <h3 className="font-serif">{p.title}</h3>
                 <p>{p.text}</p>
                 <Ticks items={p.items} />
-                <Link to="/services" className="pv-link">{p.link} →</Link>
+                {p.n === "01"
+                  ? <a href="#work" className="pv-link">{p.link} →</a>
+                  : <Link to="/services" className="pv-link">{p.link} →</Link>}
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="pv-sec" aria-labelledby="h-steps">
+      <section id="work" className="pv-sec pv-work-sec" aria-labelledby="h-work">
+        <div className="container">
+          <SectionHead
+            id="h-work"
+            eyebrow="Selected work"
+            title="Real projects. Real businesses."
+            lead="A few examples of the websites I design, manage and optimise."
+          />
+          <div className="pv-work">
+            {work.map((w) => (
+              <article key={w.client} className={`pv-wcard ${w.image ? "" : "pv-wcard-nda"}`}>
+                <div className="pv-wshot">
+                  {w.image
+                    ? <img src={w.image} alt={w.alt} loading="lazy" decoding="async" width={1400} height={900} />
+                    : <span aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>Confidential</span>}
+                </div>
+                <div className="pv-wbody">
+                  <span className="pv-wplat">{w.platform}</span>
+                  <h3 className="font-serif">{w.client}</h3>
+                  <p className="pv-wmeta">{w.meta}</p>
+                  <Ticks items={w.items} />
+                  {w.url && <a href={w.url} target="_blank" rel="noopener noreferrer" className="pv-link">Visit live site ↗</a>}
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="pv-wnote">
+            Want to see more? I can walk you through additional layout demos or industry-specific samples during your <Link to="/contact" className="pv-link">10-minute fit call</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="pv-sec pv-sec-tint" aria-labelledby="h-steps">
         <div className="container">
           <SectionHead id="h-steps" eyebrow="Onboarding" title="Getting started is simple." />
           <ol className="pv-steps">
@@ -125,7 +204,7 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="pv-sec pv-sec-tint" aria-labelledby="h-founder">
+      <section className="pv-sec" aria-labelledby="h-founder">
         <div className="container pv-founder">
           <div className="pv-quote">
             <b>One person, on purpose.</b>
@@ -142,7 +221,7 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="pv-sec" aria-labelledby="h-fit">
+      <section className="pv-sec pv-sec-tint" aria-labelledby="h-fit">
         <div className="container">
           <SectionHead id="h-fit" eyebrow="Qualification" title="Who I work best with" />
           <div className="pv-fit">
