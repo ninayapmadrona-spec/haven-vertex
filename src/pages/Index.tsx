@@ -39,7 +39,7 @@ type Work = { client: string; meta: string; platform: string; image?: string; al
 const work: Work[] = [
   {
     client: "TT New Energy",
-    meta: "Solar & Battery Distributor · Website Updates & Foundational SEO",
+    meta: "Solar & Battery Distributor · Website Updates, Foundational SEO & AI Search Setup",
     platform: "Squarespace",
     image: ttImage,
     alt: "TT New Energy website homepage showing WHES battery storage systems",
@@ -49,6 +49,7 @@ const work: Work[] = [
       "Refined buttons and enquiry paths, so visitors know exactly where to go next",
       "An animated map showing the company's presence across Australian cities",
       "One month of foundational on-page SEO: WHES-first page titles, descriptions and page structure",
+      "AI search setup: an llms.txt summary so tools like ChatGPT and Gemini describe WHES and TT's local Australian support accurately",
     ],
   },
   {
