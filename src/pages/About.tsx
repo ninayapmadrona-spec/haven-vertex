@@ -24,7 +24,7 @@ const AboutPage = () => (
         <SectionHead id="h-journey" eyebrow="My journey" title="12+ years of learning how websites actually work for a business" />
         <div className="pv-body">
           <p>I started out working directly with business owners, keeping their websites, content and online systems running. That gave me a habit I've never lost: I look at a website the way an owner does, judging it by the enquiries and bookings it brings in, not by how it looks in a portfolio.</p>
-          <p>In 2022 I launched my own practice. Over time the work narrowed to the part I do best and enjoy most: designing websites, looking after them properly and helping them get found. Haven Vertex is the result.</p>
+          <p>In 2022 I launched my own practice. Over time the work narrowed to the part I do best and enjoy most: designing websites, looking after them properly and helping them get found on Google and in AI search. Haven Vertex is the result.</p>
         </div>
       </div>
     </section>

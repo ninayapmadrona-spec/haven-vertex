@@ -5,13 +5,13 @@
   "pages": [
     {
       "path": "/",
-      "title": "Website Design, Website Care & Local SEO | Haven Vertex",
-      "description": "Website design, ongoing website care and local SEO for established businesses and boutique agencies in Australia, the UK, the US, Canada and the Netherlands.",
+      "title": "Website Design, Website Care, SEO & AI Search | Haven Vertex",
+      "description": "Website design, ongoing website care and SEO for Google and AI search (GEO and AEO) for established businesses and agencies in Australia, the UK, the US, Canada and the Netherlands.",
       "h1": "Your website, handled properly.",
-      "intro": "Design, ongoing care and local SEO for established businesses and boutique agencies. One senior specialist. No account managers, no ticket queues, no guesswork.",
+      "intro": "Design, ongoing care and SEO for Google and AI search, for established businesses and boutique agencies. One senior specialist. No account managers, no ticket queues, no guesswork.",
       "priority": "1.0",
       "ogTitle": "Haven Vertex | Website Design, Care & Local SEO",
-      "ogDescription": "One senior specialist for website design, ongoing care and local SEO. WordPress, Wix Studio, Squarespace, Shopify and Duda."
+      "ogDescription": "One senior specialist for website design, ongoing care, SEO and AI search visibility. WordPress, Wix Studio, Squarespace, Shopify and Duda."
     },
     {
       "path": "/about",
@@ -24,7 +24,7 @@
     {
       "path": "/services",
       "title": "Website Care Plans, Design & Local SEO Packages | Haven Vertex",
-      "description": "Flat monthly website care and local SEO retainers from $500 USD a month, custom website design from $1,200 and a one-off Website & SEO Audit.",
+      "description": "Flat monthly website care and SEO retainers from $500 USD a month, including local SEO and AI search optimisation (GEO and AEO), plus custom website design from $1,200.",
       "h1": "Services & packages",
       "intro": "Flat monthly retainers and fixed-price projects. You know what you're getting, what it costs and when it will be done.",
       "priority": "0.9"
