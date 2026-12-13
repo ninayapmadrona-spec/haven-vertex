@@ -50,7 +50,7 @@ const faqs: [string, string][] = [
   ["Can you work in my time zone?", "Yes. I work with businesses in Australia, the UK, the US, Canada and the Netherlands. My working day overlaps with yours, and I reply to messages within one business day at most."],
   ["Is there a lock-in contract?", "No. Retainers run month to month with 14 days' notice to cancel. If you commit to 6 months, you save 10%."],
   ["What access do you need, and is it safe?", "I ask for a user account on your website platform and tools, never your personal login. Access is recorded in a secure document and handed back in full if we stop working together. Backups are taken before any major change."],
-  ["What if I need more than my plan covers?", "I'll tell you before doing any extra work and send a fixed quote. Nothing is added to your invoice without your approval."],
+  ["What if I need more than my plan covers?", "I'll tell you before doing any extra work and send a fixed quote. Nothing is added to your invoice without your approval. Once we're working together, related digital support such as email newsletters, landing pages, CRM updates or marketing graphics can be added to your retainer too."],
   ["How do I pay?", "Retainers are invoiced monthly in advance. Projects are 50% to book and 50% on launch. You pay by bank transfer in your own currency: USD, AUD, GBP, CAD or EUR."],
 ];
 

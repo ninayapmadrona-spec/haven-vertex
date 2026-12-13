@@ -237,7 +237,7 @@ const Index = () => {
             <div className="pv-fit-no">
               <h3 className="font-serif">Probably not a fit if you:</h3>
               <Ticks items={[
-                "Need general admin, inbox or calendar help",
+                "Are looking solely for a personal executive assistant (day-to-day inbox, cold calling or calendar management)",
                 "Want the lowest price above everything else",
                 "Need a website by Friday with no content ready",
               ]} />
