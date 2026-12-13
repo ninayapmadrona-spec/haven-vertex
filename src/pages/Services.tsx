@@ -17,12 +17,14 @@ const tiers = [
     best: "One website that needs a dependable owner.", cta: "Start with Essential Care",
   },
   {
-    name: "Growth & Local SEO Retainer", price: "$950", lead: "For businesses that want to be found locally and turn more visitors into enquiries.", featured: true,
+    name: "Growth & Local SEO Retainer", price: "$950", lead: "For businesses that want to be found locally, on Google and in AI search, and turn more visitors into enquiries.", featured: true,
     items: [
       "Everything in Essential Website Care",
       "Monthly keyword research and optimisation of priority pages",
       "Two new SEO pages or articles a month (service, location or blog)",
       "Google Business Profile updates and local listing consistency",
+      "Directory listings and citations on trusted business directories",
+      "AI search optimisation (GEO & AEO): structured data, FAQ content and clear answers for ChatGPT, Gemini and Perplexity",
       "Google Search Console and GA4 tracking, with ranking and traffic reporting",
       "Conversion improvements on key pages: calls to action, forms and booking paths",
       "Turnaround: within 1 business day",
@@ -148,7 +150,8 @@ const ServicesPage = () => {
             <div className="grid gap-6">
               <Ticks items={[
                 "Speed, mobile and technical health review",
-                "On-page and local SEO review of your key pages",
+                "On-page, technical and local SEO review of your key pages",
+                "AI search readiness check: structured data and how clearly your site answers customer questions",
                 "Enquiry path review: forms, calls to action and booking",
                 "A written report with the top 10 fixes, ranked by impact",
                 "Delivered within 5 business days",

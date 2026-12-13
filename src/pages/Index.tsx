@@ -13,7 +13,7 @@ const compare: [string, string][] = [
   ["Updates sit in a queue for days", "Updates are live within 1–2 business days"],
   ["You explain your business to a new account manager every quarter", "You work with me, every time, from first call to final fix"],
   ["Forms, links and plugins break without anyone noticing", "Monthly checks catch problems before your customers do"],
-  ["SEO is a one-off report that gathers dust", "Local and on-page SEO is applied, tracked and reported monthly"],
+  ["SEO is a one-off report that gathers dust", "SEO and AI search visibility are applied, tracked and reported monthly"],
   ["Logins and access are scattered across freelancers", "Access is documented, secure and handed back in full if we part ways"],
 ];
 
@@ -29,9 +29,9 @@ const pillars = [
     items: ["Updates live within 1–2 business days", "Monthly health check: speed, forms, links, security", "A short monthly report in plain English"],
   },
   {
-    n: "03", title: "Local & On-Page SEO", link: "See SEO retainer",
-    text: "Show up when people nearby search for what you do. Page-by-page optimisation, local signals and steady improvement you can measure.",
-    items: ["Keyword and page optimisation", "Location and service pages that rank and convert", "Search Console and GA4 tracking with monthly reporting"],
+    n: "03", title: "SEO & AI Search Visibility", link: "See SEO retainer",
+    text: "Get found on Google and in AI answers from ChatGPT, Gemini and Perplexity. On-page, technical and local SEO, plus the clear structure AI tools need to understand your business.",
+    items: ["On-page and technical SEO: content, speed and indexing", "Local SEO: Google Business Profile, directory listings and citations", "AI SEO (GEO & AEO): structured data, FAQ content and clear answers", "Search Console and GA4 tracking with monthly reporting"],
   },
 ];
 
@@ -98,8 +98,8 @@ const Index = () => {
     founder: { "@type": "Person", name: "Nina Madrona", jobTitle: "Founder, Website Designer & SEO Specialist" },
     areaServed: ["Australia", "United Kingdom", "United States", "Canada", "Netherlands"].map((name) => ({ "@type": "Country", name })),
     sameAs: ["https://www.linkedin.com/company/haven-vertex"],
-    knowsAbout: ["Website design", "Website redesign", "Website maintenance", "Local SEO", "On-page SEO", "WordPress", "Wix Studio", "Squarespace", "Shopify", "Duda"],
-    serviceType: ["Website Design", "Website Redesign", "Website Management", "Local SEO", "On-Page SEO"],
+    knowsAbout: ["Website design", "Website redesign", "Website maintenance", "Local SEO", "On-page SEO", "Technical SEO", "AI SEO", "Generative Engine Optimisation (GEO)", "Answer Engine Optimisation (AEO)", "WordPress", "Wix Studio", "Squarespace", "Shopify", "Duda"],
+    serviceType: ["Website Design", "Website Redesign", "Website Management", "Local SEO", "On-Page SEO", "Technical SEO", "AI Search Optimisation"],
   };
 
   return (
@@ -107,10 +107,10 @@ const Index = () => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero
         tall
-        eyebrow="Websites · Website Care · Local SEO"
+        eyebrow="Websites · Website Care · SEO & AI Search"
         title="Your website, handled properly."
         accent="handled properly."
-        intro="Design, ongoing care and local SEO for established businesses and boutique agencies. One senior specialist. No account managers, no ticket queues, no guesswork."
+        intro="Design, ongoing care and SEO for Google and AI search, for established businesses and boutique agencies. One senior specialist. No account managers, no ticket queues, no guesswork."
         footnote={<span>Working with businesses in Australia, the UK, the US, Canada and the Netherlands.</span>}
       >
         <BookLink className="hv-pill" />
