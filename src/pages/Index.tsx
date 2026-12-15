@@ -71,7 +71,7 @@ const work: Work[] = [
     meta: "Confidential Agency Work · Website Management & Local SEO",
     platform: "Under NDA",
     items: [
-      "4+ years managing live websites for Australian clubs and hospitality venues",
+      "Managing live websites for Australian clubs and hospitality venues since 2021",
       "Event, dining and promotion pages kept accurate and up to date",
       "Local SEO and page updates delivered to agency standards and deadlines",
       "Agency and venue names stay confidential",
@@ -214,7 +214,7 @@ const Index = () => {
           <div>
             <SectionHead id="h-founder" eyebrow="Founder spotlight" title="You work with me. Not a team you'll never meet." />
             <div className="pv-body mt-6">
-              <p>I'm Nina Ricci Yap, founder of Haven Vertex. I've spent 12+ years in digital, including 4+ years behind the scenes at an Australian digital marketing agency, looking after websites for clubs, hospitality venues and renewable energy companies.</p>
+              <p>I'm Nina Ricci Yap, founder of Haven Vertex. I've spent 12+ years in digital, including behind-the-scenes work for an Australian digital marketing agency since 2021, looking after websites for clubs, hospitality venues and renewable energy companies.</p>
               <p>Haven Vertex is deliberately small. I take on a limited number of clients so each one gets senior-level attention, fast turnaround and someone who remembers the details.</p>
             </div>
             <Link to="/about" className="pv-btn pv-btn-ghost mt-2">More about Nina</Link>

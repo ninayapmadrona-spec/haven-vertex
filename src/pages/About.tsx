@@ -43,9 +43,9 @@ const AboutPage = () => (
 
     <section className="pv-sec pv-sec-tint" aria-labelledby="h-agency">
       <div className="container pv-2col">
-        <SectionHead id="h-agency" eyebrow="Behind the scenes" title="4+ years inside an Australian digital marketing agency" />
+        <SectionHead id="h-agency" eyebrow="Behind the scenes" title="Inside an Australian digital marketing agency since 2021" />
         <div className="pv-body">
-          <p>For more than four years I've worked behind the scenes for an Australian digital marketing agency. I manage websites and content for clubs, hospitality venues and local businesses across the country. The agency and its clients stay confidential, but the experience shows in my work:</p>
+          <p>Since 2021 I've worked behind the scenes for an Australian digital marketing agency. I manage websites and content for clubs, hospitality venues and local businesses across the country. The agency and its clients stay confidential, but the experience shows in my work:</p>
           <Ticks items={[
             "Working to agency standards, deadlines and brand guidelines",
             "Managing many live websites at once without dropping details",

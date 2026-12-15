@@ -14,7 +14,7 @@ export const Footer = () => (
     <div className="container flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
       <div>
         <p className="font-serif text-2xl">Haven Vertex</p>
-        <p className="text-xs text-muted-foreground mt-1">Website Design • Website Care • Local SEO</p>
+        <p className="text-xs text-muted-foreground mt-1">Website Design • Website Care • SEO &amp; AI Search</p>
         <p className="text-xs text-muted-foreground mt-1">Working with businesses in Australia, the UK, the US, Canada and the Netherlands.</p>
       </div>
       <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
