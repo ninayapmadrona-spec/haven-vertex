@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import { PageHero } from "@/components/site/PageHero";
 import { BookLink, CtaBand, SectionHead, Ticks } from "@/components/site/Premium";
 import seo from "@/lib/seo/pages.json";
-import ttImage from "@/assets/portfolio-tt-new-energy.webp";
-import ssImage from "@/assets/portfolio-satellite-solar.webp";
+import { caseStudies } from "@/lib/portfolioContent";
 
 const siteUrl = (import.meta.env.VITE_SITE_URL || seo.siteUrl).replace(/\/$/, "");
 
@@ -32,50 +31,6 @@ const pillars = [
     n: "03", title: "SEO & AI Search Visibility", link: "See SEO retainer",
     text: "Get found on Google and in AI answers from ChatGPT, Gemini and Perplexity. On-page, technical and local SEO, plus the clear structure AI tools need to understand your business.",
     items: ["On-page and technical SEO: content, speed and indexing", "Local SEO: Google Business Profile, directory listings and citations", "AI SEO (GEO & AEO): structured data, FAQ content and clear answers", "Search Console and GA4 tracking with monthly reporting"],
-  },
-];
-
-type Work = { client: string; meta: string; platform: string; image?: string; alt?: string; url?: string; items: string[] };
-const work: Work[] = [
-  {
-    client: "TT New Energy",
-    meta: "Solar & Battery Distributor · Website Updates, Foundational SEO & AI Search Setup",
-    platform: "Squarespace",
-    image: ttImage,
-    alt: "TT New Energy website homepage showing WHES battery storage systems",
-    url: "https://www.ttnewenergy.com.au/",
-    items: [
-      "Website improvements, including a WHES battery landing page with brand-accurate styling",
-      "Refined buttons and enquiry paths, so visitors know exactly where to go next",
-      "An animated map showing the company's presence across Australian cities",
-      "One month of foundational on-page SEO: WHES-first page titles, descriptions and page structure",
-      "AI search setup: an llms.txt summary so tools like ChatGPT and Gemini describe WHES and TT's local Australian support accurately",
-    ],
-  },
-  {
-    client: "Satellite Solar",
-    meta: "Solar Installer · Website Creation & Management",
-    platform: "Wix",
-    image: ssImage,
-    alt: "Satellite Solar website homepage with solar dashboard hero",
-    url: "https://www.satellitesolar.com.au/",
-    items: [
-      "A clean, logical site structure built on Wix",
-      "Responsive layouts that work smoothly on mobile and desktop",
-      "Clear enquiry paths from every key page",
-      "Product filtering and a solar savings calculator to help customers compare options",
-    ],
-  },
-  {
-    client: "Australian Hospitality & Club Venues",
-    meta: "Confidential Agency Work · Website Management & Local SEO",
-    platform: "Under NDA",
-    items: [
-      "Managing live websites for Australian clubs and hospitality venues since 2021",
-      "Event, dining and promotion pages kept accurate and up to date",
-      "Local SEO and page updates delivered to agency standards and deadlines",
-      "Agency and venue names stay confidential",
-    ],
   },
 ];
 
@@ -171,18 +126,18 @@ const Index = () => {
             lead="A few examples of the websites I design, manage and optimise."
           />
           <div className="pv-work">
-            {work.map((w) => (
+            {caseStudies.map((w) => (
               <article key={w.client} className={`pv-wcard ${w.image ? "" : "pv-wcard-nda"}`}>
                 <div className="pv-wshot">
                   {w.image
-                    ? <img src={w.image} alt={w.alt} loading="lazy" decoding="async" width={1400} height={900} />
+                    ? <img src={w.image} alt={w.imageAlt} loading="lazy" decoding="async" width={1400} height={900} />
                     : <span aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>Confidential</span>}
                 </div>
                 <div className="pv-wbody">
                   <span className="pv-wplat">{w.platform}</span>
                   <h3 className="font-serif">{w.client}</h3>
                   <p className="pv-wmeta">{w.meta}</p>
-                  <Ticks items={w.items} />
+                  <Ticks items={w.highlights} />
                   {w.url && <a href={w.url} target="_blank" rel="noopener noreferrer" className="pv-link">Visit live site ↗</a>}
                 </div>
               </article>

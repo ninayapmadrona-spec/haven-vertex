@@ -25,19 +25,11 @@ const App = () => (
             <Route path="/services" element={<Services />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<Suspense fallback={null}><NotFound /></Suspense>} />
           </Route>
           {/* Retired pages (old VA kiosk + testimonials) send visitors home. */}
           <Route path="/kiosk" element={<Navigate to="/" replace />} />
           <Route path="/testimonials" element={<Navigate to="/" replace />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route
-            path="*"
-            element={
-              <Suspense fallback={null}>
-                <NotFound />
-              </Suspense>
-            }
-          />
         </Routes>
       </BrowserRouter>
   </QueryClientProvider>

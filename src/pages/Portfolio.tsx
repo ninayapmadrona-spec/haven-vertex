@@ -1,86 +1,92 @@
 import { Link } from "react-router-dom";
-import { aboutExtra } from "@/lib/homeContent";
+import { PageHero } from "@/components/site/PageHero";
+import { BookLink, CtaBand, SectionHead, Ticks } from "@/components/site/Premium";
 import { caseStudies } from "@/lib/portfolioContent";
-import { PageHero, PillLink } from "@/components/site/PageHero";
-import "@/components/site/home.css";
 
-const dayToDay: [string, string, string][] = [
-  ["Website content and updates", "New pages, images, menus, events and prices published on WordPress, Wix and Squarespace sites and kept current.", "Website care"],
-  ["WordPress builds and on-page SEO", "WordPress sites built from scratch, with keyword research and on-page SEO.", "Design & SEO"],
-  ["Landing pages", "Landing pages designed and tuned to turn visitors into enquiries.", "Design"],
-  ["Google Business Profile", "Business listings kept accurate and active so local customers find the right details.", "Local SEO"],
-]
+const industries: [string, string][] = [
+  ["Renewable energy", "Websites for solar and battery businesses, including Satellite Solar and TT New Energy."],
+  ["Hospitality & clubs", "Events, menus, dining and booking information for Australian clubs and venues, kept accurate week to week."],
+  ["Boutique agencies", "White-label website management and SEO delivered to agency standards, under your brand."],
+];
 
-const PortfolioPage = () => {
-  return (
-    <>
-      <PageHero
-        eyebrow="Portfolio"
-        title="Recent Projects & Experience"
-        accent="& Experience"
-        intro="Managing and maintaining business websites across multiple industries. Samples available on request."
-      >
-        <PillLink href="/contact">Book a 10-minute fit call</PillLink>
-      </PageHero>
+const Lock = () => (
+  <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+    <rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </svg>
+);
 
-      <section className="hv pb-20 pt-4 lg:pb-24" aria-labelledby="client-work">
-        <div className="container">
-          <h2 id="client-work" className="font-serif text-3xl lg:text-4xl text-balance">Selected Client Work</h2>
-          <div className="hv-work">
-            {caseStudies.map((c) => (
-              <article key={c.client} className="hv-case">
-                <a href={c.url} target="_blank" rel="noopener noreferrer" className="hv-shot" aria-label={`Visit ${c.client} website`}>
-                  <img src={c.image} alt={c.imageAlt} loading="lazy" width={1400} />
-                </a>
-                <div className="hv-meta"><span>{c.sector} · {c.platform}</span><a href={c.url} target="_blank" rel="noopener noreferrer">Visit site ↗</a></div>
-                <h3 className="font-serif text-3xl">{c.client}</h3>
-                <p className="text-[15px] leading-relaxed text-muted-foreground">{c.summary}</p>
-                <ul className="list-disc space-y-1.5 pl-5 text-sm">
-                  {c.work.map((w) => <li key={w}>{w}</li>)}
-                </ul>
-              </article>
-            ))}
-          </div>
-          <p className="mt-8 text-sm italic text-muted-foreground">More project samples are available on request.</p>
-        </div>
-      </section>
+const PortfolioPage = () => (
+  <div className="pv">
+    <PageHero
+      eyebrow="Portfolio"
+      title="Selected work"
+      accent="work"
+      intro="A closer look at the websites I design, manage and optimise for established businesses."
+    >
+      <BookLink className="hv-pill" />
+    </PageHero>
 
-      <section className="hv pb-20 lg:pb-24" aria-labelledby="day-to-day">
-        <div className="container">
-          <h2 id="day-to-day" className="font-serif text-3xl lg:text-4xl text-balance">Day-to-day work I've handled</h2>
-          <p className="mt-3 max-w-[62ch] text-muted-foreground">12+ years of hands-on website work for business owners and agencies.</p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {dayToDay.map(([t, p, tag]) => (
-              <article key={t} className="rounded-2xl border border-border/60 bg-card p-6 shadow-soft">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-lavender-deep">{tag}</p>
-                <h3 className="mt-2 font-serif text-2xl leading-tight">{t}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{p}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="pb-24 lg:pb-32">
-        <div className="container max-w-4xl">
-          <h2 className="font-serif text-3xl lg:text-4xl text-balance">Industries I've Supported</h2>
-          <div className="mt-6 grid gap-6 md:grid-cols-3">
-            {aboutExtra.industries.map(([title, text]) => (
-              <div key={title} className="rounded-2xl border border-border/60 bg-card p-6 shadow-soft">
-                <h3 className="font-sans font-bold text-ink">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+    <section className="pv-sec" aria-labelledby="h-cases">
+      <div className="container">
+        <SectionHead
+          id="h-cases"
+          eyebrow="Client work"
+          title="Real projects. Real businesses."
+          lead="What I delivered for each client, in plain terms."
+        />
+        <div className="pv-cases">
+          {caseStudies.map((c, i) => (
+            <article key={c.client} className={`pv-case ${i % 2 ? "pv-case-flip" : ""} ${c.image ? "" : "pv-case-nda"}`}>
+              <div className="pv-case-shot">
+                {c.image ? (
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${c.client} website`}>
+                    <img src={c.image} alt={c.imageAlt} loading="lazy" decoding="async" width={1400} height={900} />
+                  </a>
+                ) : (
+                  <span><Lock />Confidential</span>
+                )}
               </div>
-            ))}
-          </div>
-          <p className="mt-8 text-muted-foreground">
-            Want to see how this could work for your business? Explore the{" "}
-            <Link to="/services" className="font-semibold text-lavender-deep underline underline-offset-4">services and packages</Link> or{" "}
-            <Link to="/contact" className="font-semibold text-lavender-deep underline underline-offset-4">request project samples</Link>.
-          </p>
+              <div className="pv-case-body">
+                <span className="pv-wplat">{c.platform}</span>
+                <h3 className="font-serif">{c.client}</h3>
+                <p className="pv-wmeta">{c.meta}</p>
+                <p className="pv-case-sum">{c.summary}</p>
+                <Ticks items={[...c.highlights, ...(c.more ?? [])]} />
+                {c.url && <a href={c.url} target="_blank" rel="noopener noreferrer" className="pv-link">Visit live site ↗</a>}
+              </div>
+            </article>
+          ))}
         </div>
-      </section>
-    </>
-  );
-};
+        <p className="pv-wnote">
+          Want to see more? I can walk you through additional layout demos or industry-specific samples during your <Link to="/contact" className="pv-link">10-minute fit call</Link>.
+        </p>
+      </div>
+    </section>
+
+    <section className="pv-sec pv-sec-tint" aria-labelledby="h-industries">
+      <div className="container">
+        <SectionHead id="h-industries" eyebrow="Industries" title="Where I do my best work" />
+        <div className="pv-cards">
+          {industries.map(([t, p]) => (
+            <article key={t} className="pv-card">
+              <h3 className="font-serif">{t}</h3>
+              <p>{p}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <Link to="/services" className="pv-btn pv-btn-ghost">View services &amp; packages</Link>
+          <BookLink />
+        </div>
+      </div>
+    </section>
+
+    <CtaBand
+      title="Your website could be next."
+      text="Book a 10-minute fit call. I'll look at your website and tell you honestly where I'd start."
+      button="Book a fit call"
+    />
+  </div>
+);
 
 export default PortfolioPage;

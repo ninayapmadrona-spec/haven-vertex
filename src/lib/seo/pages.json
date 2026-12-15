@@ -10,20 +10,20 @@
       "h1": "Your website, handled properly.",
       "intro": "Design, ongoing care and SEO for Google and AI search, for established businesses and boutique agencies. One senior specialist. No account managers, no ticket queues, no guesswork.",
       "priority": "1.0",
-      "ogTitle": "Haven Vertex | Website Design, Care & Local SEO",
+      "ogTitle": "Haven Vertex | Website Design, Care, SEO & AI Search",
       "ogDescription": "One senior specialist for website design, ongoing care, SEO and AI search visibility. WordPress, Wix Studio, Squarespace, Shopify and Duda."
     },
     {
       "path": "/about",
       "title": "About Nina Ricci Yap | Founder of Haven Vertex",
-      "description": "Nina Ricci Yap brings 12+ years in digital, including work inside an Australian digital marketing agency since 2021, to website design, care and local SEO.",
+      "description": "Nina Ricci Yap brings 12+ years in digital, including work inside an Australian digital marketing agency since 2021, to website design, website care, SEO and AI search.",
       "h1": "Senior website care, from one dedicated specialist.",
       "intro": "I'm Nina Ricci Yap. For 12+ years I've designed, managed and improved websites for businesses that can't afford for theirs to go wrong.",
       "priority": "0.8"
     },
     {
       "path": "/services",
-      "title": "Website Care Plans, Design & Local SEO Packages | Haven Vertex",
+      "title": "Website Care, Design & SEO Packages | Haven Vertex",
       "description": "Flat monthly website care and SEO retainers from $500 USD a month, including local SEO and AI search optimisation (GEO and AEO), plus custom website design from $1,200.",
       "h1": "Services & packages",
       "intro": "Flat monthly retainers and fixed-price projects. You know what you're getting, what it costs and when it will be done.",
@@ -31,16 +31,16 @@
     },
     {
       "path": "/portfolio",
-      "title": "Website Management Portfolio & Experience | Haven Vertex",
-      "description": "Website design and management for Australian solar and battery businesses, including Satellite Solar and TT New Energy, built on Wix and Squarespace.",
-      "h1": "Recent Projects & Experience",
-      "intro": "Managing and maintaining business websites across multiple industries. Samples available on request.",
+      "title": "Portfolio: Selected Website Work | Haven Vertex",
+      "description": "Selected website work by Haven Vertex: TT New Energy (Squarespace, SEO and AI search setup), Satellite Solar (Wix) and confidential Australian club and hospitality websites.",
+      "h1": "Selected work",
+      "intro": "A closer look at the websites I design, manage and optimise for established businesses.",
       "priority": "0.6"
     },
     {
       "path": "/contact",
       "title": "Book a Fit Call | Haven Vertex",
-      "description": "Tell me about your website and goals, then book a free 10-minute fit call with Haven Vertex. Website design, care and local SEO.",
+      "description": "Tell me about your website and goals, then book a free 10-minute fit call with Haven Vertex. Website design, website care, SEO and AI search.",
       "h1": "Let's talk about your website.",
       "intro": "A short, no-pressure fit call. Tell me where your website is now and where you want it to be.",
       "priority": "0.8"

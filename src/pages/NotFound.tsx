@@ -1,11 +1,13 @@
-import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { PageHero } from "@/components/site/PageHero";
+import { BookLink } from "@/components/site/Premium";
+import { Link } from "react-router-dom";
 
 const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
     document.title = "Page not found | Haven Vertex";
     const robots = document.createElement("meta");
     robots.name = "robots";
@@ -15,14 +17,11 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
-      </div>
+    <div className="pv">
+      <PageHero eyebrow="404" title="This page has moved or doesn't exist." accent="doesn't exist." intro="Everything you need is a click away.">
+        <Link to="/" className="hv-pill">Back to home</Link>
+        <BookLink className="hv-pill hv-pill-ghost" />
+      </PageHero>
     </div>
   );
 };
