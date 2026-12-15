@@ -56,7 +56,7 @@ export const caseStudies: CaseStudy[] = [
   {
     client: "Australian Hospitality & Club Venues",
     meta: "Confidential Agency Work · Website Management & Local SEO",
-    platform: "Under NDA",
+    platform: "WordPress · Wix · Squarespace · NDA",
     summary:
       "Behind-the-scenes website management for Australian clubs and hospitality venues through an Australian digital marketing agency.",
     highlights: [
