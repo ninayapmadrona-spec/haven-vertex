@@ -8,13 +8,25 @@ const stack: [string, string][] = [
   ["Design & content", "Canva, CapCut, custom HTML and CSS"],
 ];
 
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Nina Ricci Yap",
+  jobTitle: "Founder, Website Designer & SEO Specialist",
+  url: "https://www.havenvertex.com/about",
+  email: "hello@havenvertex.com",
+  worksFor: { "@type": "Organization", name: "Haven Vertex", url: "https://www.havenvertex.com/" },
+  knowsAbout: ["Website design", "Website maintenance", "Local SEO", "Technical SEO", "AI search optimisation"],
+};
+
 const AboutPage = () => (
   <div className="pv">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
     <PageHero
       eyebrow="About Haven Vertex"
       title="Senior website care, from one dedicated specialist."
       accent="one dedicated specialist."
-      intro="I'm Nina Ricci Y. Madrona. For 12+ years I've designed, managed and improved websites for businesses that can't afford for theirs to go wrong."
+      intro="I'm Nina Ricci Yap. For 12+ years I've designed, managed and improved websites for businesses that can't afford for theirs to go wrong."
     >
       <BookLink className="hv-pill" />
     </PageHero>
