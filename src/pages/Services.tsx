@@ -11,7 +11,8 @@ const tiers = [
       "Monthly health check: speed, forms, broken links and security",
       "Uptime monitoring and issue fixes",
       "On-page SEO applied to every page I update",
-      "Turnaround: within 2 business days",
+      "Simple edits: usually within a few hours, always the same business day",
+      "Technical fixes: within 2–3 business days",
       "Monthly report",
     ],
     best: "One website that needs a dependable owner.", cta: "Start with Essential Care",
@@ -27,7 +28,7 @@ const tiers = [
       "AI search optimisation (GEO & AEO): structured data, FAQ content and clear answers for ChatGPT, Gemini and Perplexity",
       "Google Search Console and GA4 tracking, with ranking and traffic reporting",
       "Conversion improvements on key pages: calls to action, forms and booking paths",
-      "Turnaround: within 1 business day",
+      "Priority turnaround: your requests go ahead of Essential Care requests",
       "Quarterly strategy call",
     ],
     best: "Clinics, trades, venues and solar businesses competing in local search.", cta: "Choose Growth & SEO",
@@ -39,7 +40,7 @@ const tiers = [
       "Care for up to three websites, or white-label delivery for your agency's clients",
       "One new landing page or campaign page a month",
       "Shopify and e-commerce store care",
-      "Priority turnaround: same business day for urgent issues",
+      "Top priority: urgent issues are looked at first, ahead of all other requests",
       "Monthly planning call to set priorities",
       "Client-ready reporting under your agency's brand, if required",
     ],
@@ -48,7 +49,7 @@ const tiers = [
 ];
 
 const faqs: [string, string][] = [
-  ["How fast are updates done?", "Essential Care requests are completed within 2 business days, Growth within 1 business day, and Partner clients get same-day turnaround on urgent issues. Larger changes are scheduled with a clear date."],
+  ["How fast are updates done?", "Simple edits, like text, photos, prices or events, are usually done within a few hours, and always the same business day. Technical issues, like errors, broken forms or plugin problems, can take 2–3 business days to fix properly. If something will take longer, I'll tell you straight away. Growth and Partner requests are prioritised."],
   ["Can you work in my time zone?", "Yes. I work with businesses in Australia, the UK, the US, Canada and the Netherlands. My working day overlaps with yours, and I reply to messages within one business day at most."],
   ["Is there a lock-in contract?", "No. Retainers run month to month with 14 days' notice to cancel. If you commit to 6 months, you save 10%."],
   ["What access do you need, and is it safe?", "I ask for a user account on your website platform and tools, never your personal login. Access is recorded in a secure document and handed back in full if we stop working together. Backups are taken before any major change."],

@@ -9,7 +9,7 @@ const siteUrl = (import.meta.env.VITE_SITE_URL || seo.siteUrl).replace(/\/$/, ""
 const platforms = ["WordPress", "Wix Studio", "Squarespace", "Shopify", "Duda"];
 
 const compare: [string, string][] = [
-  ["Updates sit in a queue for days", "Updates are live within 1–2 business days"],
+  ["Updates sit in a queue for days", "Simple edits are done within hours, not days"],
   ["You explain your business to a new account manager every quarter", "You work with me, every time, from first call to final fix"],
   ["Forms, links and plugins break without anyone noticing", "Monthly checks catch problems before your customers do"],
   ["SEO is a one-off report that gathers dust", "SEO and AI search visibility are applied, tracked and reported monthly"],
@@ -25,7 +25,7 @@ const pillars = [
   {
     n: "02", title: "Website Management & Care", link: "See care plans",
     text: "Your website, maintained to a standard. Content updates, monthly technical checks, backups and fixes, handled by someone who knows your site inside out.",
-    items: ["Updates live within 1–2 business days", "Monthly health check: speed, forms, links, security", "A short monthly report in plain English"],
+    items: ["Simple edits within hours, technical fixes in 2–3 business days", "Monthly health check: speed, forms, links, security", "A short monthly report in plain English"],
   },
   {
     n: "03", title: "SEO & AI Search Visibility", link: "See SEO retainer",
