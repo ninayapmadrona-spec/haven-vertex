@@ -6,7 +6,7 @@ import { caseStudies } from "@/lib/portfolioContent";
 
 const siteUrl = (import.meta.env.VITE_SITE_URL || seo.siteUrl).replace(/\/$/, "");
 
-const platforms = ["WordPress", "Wix Studio", "Squarespace", "Shopify", "Duda"];
+const platforms = ["WordPress", "Wix Studio", "Squarespace", "Shopify", "Duda", "Etsy"];
 
 const compare: [string, string][] = [
   ["Updates sit in a queue for days", "Simple edits are done within hours, not days"],
@@ -54,7 +54,7 @@ const Index = () => {
     founder: { "@type": "Person", name: "Nina Ricci Yap", jobTitle: "Founder, Website Designer & SEO Specialist" },
     areaServed: ["Australia", "United Kingdom", "United States", "Canada", "Netherlands"].map((name) => ({ "@type": "Country", name })),
     sameAs: ["https://www.linkedin.com/company/haven-vertex"],
-    knowsAbout: ["Website design", "Website redesign", "Website maintenance", "Local SEO", "On-page SEO", "Technical SEO", "AI SEO", "Generative Engine Optimisation (GEO)", "Answer Engine Optimisation (AEO)", "WordPress", "Wix Studio", "Squarespace", "Shopify", "Duda"],
+    knowsAbout: ["Website design", "Website redesign", "Website maintenance", "Local SEO", "On-page SEO", "Technical SEO", "AI SEO", "Generative Engine Optimisation (GEO)", "Answer Engine Optimisation (AEO)", "WordPress", "Wix Studio", "Squarespace", "Shopify", "Duda", "Etsy"],
     serviceType: ["Website Design", "Website Redesign", "Website Management", "Local SEO", "On-Page SEO", "Technical SEO", "AI Search Optimisation"],
   };
 

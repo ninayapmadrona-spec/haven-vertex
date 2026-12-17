@@ -39,7 +39,7 @@ const tiers = [
       "Everything in the Growth & Local SEO Retainer",
       "Care for up to three websites, or white-label delivery for your agency's clients",
       "One new landing page or campaign page a month",
-      "Shopify and e-commerce store care",
+      "Shopify, Etsy and e-commerce store care",
       "Top priority: urgent issues are looked at first, ahead of all other requests",
       "Monthly planning call to set priorities",
       "Client-ready reporting under your agency's brand, if required",

@@ -3,6 +3,7 @@ import { BookLink, CtaBand, SectionHead, Ticks } from "@/components/site/Premium
 
 const stack: [string, string][] = [
   ["Website platforms", "WordPress (Elementor, Divi, Gutenberg), Wix Studio, Squarespace, Shopify, Duda, WooCommerce"],
+  ["E-commerce & marketplaces", "Shopify, WooCommerce and Etsy: product listings, store updates and shop SEO"],
   ["SEO & analytics", "Google Search Console, Google Analytics 4, Ahrefs, Semrush, Moz, Google Business Profile"],
   ["Forms, email & CRM", "GoHighLevel, Mailchimp, MailerLite, booking and form integrations"],
   ["Design & content", "Canva, CapCut, custom HTML and CSS"],

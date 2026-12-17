@@ -9,7 +9,7 @@ import "@/components/site/premium.css";
 const EMAIL = "hello@havenvertex.com";
 
 const COUNTRIES = ["Australia", "United Kingdom", "United States", "Canada", "Netherlands", "Other"];
-const PLATFORMS = ["WordPress", "Wix / Wix Studio", "Squarespace", "Shopify", "Duda", "Other", "Not sure", "No website yet"];
+const PLATFORMS = ["WordPress", "Wix / Wix Studio", "Squarespace", "Shopify", "Duda", "Etsy", "Other", "Not sure", "No website yet"];
 const NEEDS = ["Ongoing website care", "Local & on-page SEO", "New website or redesign", "Website & SEO audit", "White-label support for my agency"];
 const GOALS = ["More enquiries or bookings", "Rank higher in local search", "A modern website that reflects our quality", "Reliable ongoing maintenance", "Support for our agency's clients"];
 const LOW_BUDGET = "Below these ranges";
