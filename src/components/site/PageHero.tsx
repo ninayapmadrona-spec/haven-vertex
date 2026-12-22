@@ -8,6 +8,7 @@ type Props = {
   /** Words at the end of the title shown in lilac. Defaults to the last two words. */
   accent?: string;
   intro?: string;
+  tagline?: string;
   note?: string;
   srPrefix?: string;
   children?: ReactNode;
@@ -15,7 +16,7 @@ type Props = {
   tall?: boolean;
 };
 
-export const PageHero = ({ eyebrow, title, accent, intro, srPrefix, children, footnote, tall }: Props) => {
+export const PageHero = ({ eyebrow, title, accent, intro, tagline, srPrefix, children, footnote, tall }: Props) => {
   const words = title.split(" ");
   const accentText = accent ?? words.slice(-2).join(" ");
   const idx = title.lastIndexOf(accentText);
@@ -39,6 +40,7 @@ export const PageHero = ({ eyebrow, title, accent, intro, srPrefix, children, fo
             {idx > 0 ? lead : idx === 0 ? "" : title}
             {tail && <span className="text-lavender">{tail}</span>}
           </h1>
+          {tagline && <p className="font-serif text-lavender tracking-[0.12em] text-base md:text-lg mt-3">{tagline}</p>}
           {intro && <p className="hv-hero-intro">{intro}</p>}
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
           {footnote && <p className="hv-hero-foot">{footnote}</p>}

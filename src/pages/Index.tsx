@@ -66,6 +66,7 @@ const Index = () => {
         eyebrow="Websites · Website Care · SEO & AI Search"
         title="Your website, handled properly."
         accent="handled properly."
+        tagline="Connect. Automate. Elevate."
         intro="Design, ongoing care and SEO for Google and AI search, for established businesses and boutique agencies. One senior specialist. No account managers, no ticket queues, no guesswork."
         footnote={<span>Working with businesses in Australia, the UK, the US, Canada and the Netherlands.</span>}
       >
