@@ -6,6 +6,12 @@ import { caseStudies } from "@/lib/portfolioContent";
 
 const siteUrl = (import.meta.env.VITE_SITE_URL || seo.siteUrl).replace(/\/$/, "");
 
+const reviews = [
+  { src: "/testimonials/client-1.mp4", poster: "/testimonials/client-1.jpg", name: "Cherise M.", role: "Client for 3 years" },
+  { src: "/testimonials/client-2.mp4", poster: "/testimonials/client-2.jpg", name: "Mentorship organisation", role: "Landing page project" },
+  { src: "/testimonials/client-4.mp4", poster: "/testimonials/client-4.jpg", name: "Raschell H.", role: "Wellness speaker and author" },
+];
+
 const platforms = ["WordPress", "Wix Studio", "Squarespace", "Shopify", "Duda", "Etsy"];
 
 const compare: [string, string][] = [
@@ -147,6 +153,20 @@ const Index = () => {
           <p className="pv-wnote">
             Want to see more? I can walk you through additional layout demos or industry-specific samples during your <Link to="/contact" className="pv-link">10-minute fit call</Link>.
           </p>
+        </div>
+      </section>
+
+      <section className="pv-sec pv-sec-tint" aria-labelledby="h-reviews">
+        <div className="container">
+          <SectionHead id="h-reviews" eyebrow="Client reviews" title="What clients say." lead="Short video reviews from clients I've worked with directly." />
+          <div className="pv-reviews">
+            {reviews.map((r) => (
+              <figure key={r.src} className="pv-review">
+                <video src={r.src} poster={r.poster} controls preload="none" playsInline aria-label={`Video review from ${r.name}`} />
+                <figcaption><b>{r.name}</b><span>{r.role}</span></figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
