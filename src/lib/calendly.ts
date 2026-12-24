@@ -49,7 +49,7 @@ const openModal = (url: string) => {
   close.setAttribute("aria-label", "Close");
   close.textContent = "×";
   close.style.cssText =
-    "position:sticky;top:10px;float:right;margin:10px 14px 0 0;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:#4A1A6B;color:#fff;font-size:22px;line-height:36px;cursor:pointer";
+    "position:sticky;top:10px;float:right;margin:10px 14px 0 0;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:#29173f;color:#fff;font-size:22px;line-height:36px;cursor:pointer";
   close.onclick = closeModal;
 
   // Nina's zcal embed code, with zcal's own background switched on.

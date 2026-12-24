@@ -5,32 +5,32 @@
 @layer base {
   :root {
     --background: 262 62% 95%;
-    --foreground: 261 52% 17%;
+    --foreground: 267 46% 17%;
 
     --card: 265 60% 99%;
-    --card-foreground: 261 52% 17%;
+    --card-foreground: 267 46% 17%;
 
     --popover: 265 60% 99%;
-    --popover-foreground: 261 52% 17%;
+    --popover-foreground: 267 46% 17%;
 
-    --primary: 258 51% 38%;
+    --primary: 267 46% 17%;
     --primary-foreground: 265 100% 98%;
     --primary-glow: 265 82% 85%;
 
     --secondary: 262 50% 92%;
-    --secondary-foreground: 261 52% 17%;
+    --secondary-foreground: 267 46% 17%;
 
     --muted: 262 40% 92%;
     --muted-foreground: 259 24% 41%;
 
     --accent: 265 70% 90%;
-    --accent-foreground: 258 51% 30%;
+    --accent-foreground: 267 46% 17%;
 
     --lavender: 265 82% 85%;
     --lavender-soft: 262 55% 91%;
-    --lavender-deep: 258 51% 38%;
+    --lavender-deep: 267 40% 31%;
     --plum: 267 46% 17%;
-    --ink: 261 52% 17%;
+    --ink: 267 46% 17%;
     --neutral: 262 40% 96%;
 
     --destructive: 0 75% 55%;
@@ -38,17 +38,17 @@
 
     --border: 262 35% 85%;
     --input: 262 35% 88%;
-    --ring: 258 51% 38%;
+    --ring: 267 40% 31%;
 
     --radius: 1rem;
 
     --gradient-hero: linear-gradient(180deg, hsl(262 62% 95%) 0%, hsl(262 62% 95%) 100%);
     --gradient-soft: linear-gradient(180deg, hsl(262 62% 95%) 0%, hsl(262 55% 92%) 100%);
-    --gradient-primary: linear-gradient(135deg, hsl(258 51% 34%), hsl(258 51% 42%));
+    --gradient-primary: linear-gradient(135deg, hsl(267 46% 17%), hsl(267 40% 31%));
     --gradient-card: linear-gradient(145deg, hsl(265 60% 99%) 0%, hsl(262 60% 97%) 100%);
 
-    --shadow-soft: 0 4px 20px -4px hsl(258 51% 30% / 0.10);
-    --shadow-elegant: 0 20px 60px -20px hsl(258 51% 25% / 0.25);
+    --shadow-soft: 0 4px 20px -4px hsl(267 46% 17% / 0.10);
+    --shadow-elegant: 0 20px 60px -20px hsl(267 46% 17% / 0.25);
     --shadow-glow: 0 0 40px hsl(280 60% 75% / 0.35);
 
     --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
