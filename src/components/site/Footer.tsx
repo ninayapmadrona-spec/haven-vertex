@@ -13,8 +13,7 @@ export const Footer = () => (
   <footer className="pb-12 pt-4">
     <div className="container flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
       <div>
-        <p className="font-serif text-2xl">Haven Vertex</p>
-        <p className="font-serif text-sm tracking-[0.12em] text-lavender-deep mt-1">Connect. Automate. Elevate.</p>
+        <img src="/logo-full.png" alt="Haven Vertex: Connect, Automate, Elevate" className="h-28 w-auto mx-auto md:mx-0" />
         <p className="text-xs text-muted-foreground mt-1">Website Design • Website Care • SEO &amp; AI Search</p>
         <p className="text-xs text-muted-foreground mt-1">Working with businesses in Australia, the UK, the US, Canada and the Netherlands.</p>
       </div>

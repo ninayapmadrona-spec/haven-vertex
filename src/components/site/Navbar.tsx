@@ -23,12 +23,9 @@ export const Navbar = () => {
 
   return (
     <header className={`fixed inset-x-0 z-50 px-4 sm:px-6 pt-3 transition-smooth ${isPreview ? "top-9" : "top-0"}`}>
-      <nav className="mx-auto flex h-16 max-w-[1232px] items-center justify-between rounded-full border border-border/70 bg-white/90 pl-5 pr-2.5 backdrop-blur-md shadow-soft">
+      <nav className="mx-auto flex h-[72px] max-w-[1232px] items-center justify-between rounded-full border border-border/70 bg-white/90 pl-5 pr-2.5 backdrop-blur-md shadow-soft">
         <Link to="/" className="flex items-center gap-3">
-          <span className="flex items-center gap-2.5 font-serif text-2xl text-ink">
-            <img src="/emblem.png" alt="" aria-hidden="true" className="h-10 w-10 object-contain" />
-            {siteSettings.siteName || "Haven Vertex"}
-          </span>
+          <img src="/logo-full.png" alt="Haven Vertex: Connect, Automate, Elevate" className="h-14 sm:h-[60px] w-auto object-contain" />
         </Link>
         <ul className="hidden md:flex items-center gap-8 text-sm font-semibold">
           {links.map((l) => (
