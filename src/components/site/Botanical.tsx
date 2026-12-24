@@ -21,7 +21,7 @@ export const Flower = ({ className = "", style }: { className?: string; style?: 
       {[0, 45, 90, 135, 180, 225, 270, 315].map((r) => (
         <ellipse key={r} cx="0" cy="-30" rx="12" ry="26" transform={`rotate(${r})`} />
       ))}
-      <circle r="9" fill="#29173f" opacity=".5" />
+      <circle r="9" fill="#54105a" opacity=".5" />
     </svg>
   </div>
 );
@@ -55,8 +55,8 @@ export const Lavender = ({ className = "", style, buds = 13 }: { className?: str
 export const Silk = () => (
   <svg className="hv-silk" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
     <defs>
-      <linearGradient id="hv-s1" x1="0" x2="1"><stop offset="0" stopColor="#d4b9f8" stopOpacity=".05" /><stop offset=".5" stopColor="#d4b9f8" stopOpacity=".45" /><stop offset="1" stopColor="#9B7BE0" stopOpacity=".1" /></linearGradient>
-      <linearGradient id="hv-s2" x1="1" x2="0"><stop offset="0" stopColor="#E6D8FF" stopOpacity=".05" /><stop offset=".5" stopColor="#B79AF0" stopOpacity=".35" /><stop offset="1" stopColor="#d4b9f8" stopOpacity=".05" /></linearGradient>
+      <linearGradient id="hv-s1" x1="0" x2="1"><stop offset="0" stopColor="#d9b8ef" stopOpacity=".05" /><stop offset=".5" stopColor="#d9b8ef" stopOpacity=".45" /><stop offset="1" stopColor="#9B7BE0" stopOpacity=".1" /></linearGradient>
+      <linearGradient id="hv-s2" x1="1" x2="0"><stop offset="0" stopColor="#E6D8FF" stopOpacity=".05" /><stop offset=".5" stopColor="#B79AF0" stopOpacity=".35" /><stop offset="1" stopColor="#d9b8ef" stopOpacity=".05" /></linearGradient>
     </defs>
     <path className="hv-silk-a" d="M-40 130 C 220 30 460 210 760 120 S 1200 10 1480 100 L1480 230 L-40 230Z" fill="url(#hv-s1)" />
     <path className="hv-silk-b" d="M-40 150 C 260 70 520 220 820 140 S 1220 50 1480 130 L1480 230 L-40 230Z" fill="url(#hv-s2)" />

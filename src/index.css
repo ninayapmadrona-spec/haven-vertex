@@ -4,51 +4,51 @@
 
 @layer base {
   :root {
-    --background: 262 62% 95%;
-    --foreground: 267 46% 17%;
+    --background: 0 0% 100%;
+    --foreground: 294 49% 8%;
 
-    --card: 265 60% 99%;
-    --card-foreground: 267 46% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 294 49% 8%;
 
-    --popover: 265 60% 99%;
-    --popover-foreground: 267 46% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 294 49% 8%;
 
-    --primary: 267 46% 17%;
+    --primary: 295 70% 21%;
     --primary-foreground: 265 100% 98%;
-    --primary-glow: 265 82% 85%;
+    --primary-glow: 280 54% 85%;
 
-    --secondary: 262 50% 92%;
-    --secondary-foreground: 267 46% 17%;
+    --secondary: 290 40% 96%;
+    --secondary-foreground: 294 49% 8%;
 
-    --muted: 262 40% 92%;
-    --muted-foreground: 259 24% 41%;
+    --muted: 290 30% 95%;
+    --muted-foreground: 294 12% 33%;
 
-    --accent: 265 70% 90%;
-    --accent-foreground: 267 46% 17%;
+    --accent: 280 54% 90%;
+    --accent-foreground: 295 70% 21%;
 
-    --lavender: 265 82% 85%;
-    --lavender-soft: 262 55% 91%;
-    --lavender-deep: 267 40% 31%;
-    --plum: 267 46% 17%;
-    --ink: 267 46% 17%;
-    --neutral: 262 40% 96%;
+    --lavender: 280 54% 85%;
+    --lavender-soft: 290 40% 96%;
+    --lavender-deep: 289 69% 30%;
+    --plum: 295 70% 21%;
+    --ink: 294 49% 8%;
+    --neutral: 290 30% 97%;
 
     --destructive: 0 75% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 262 35% 85%;
-    --input: 262 35% 88%;
-    --ring: 267 40% 31%;
+    --border: 290 30% 88%;
+    --input: 290 30% 90%;
+    --ring: 289 69% 30%;
 
     --radius: 1rem;
 
-    --gradient-hero: linear-gradient(180deg, hsl(262 62% 95%) 0%, hsl(262 62% 95%) 100%);
-    --gradient-soft: linear-gradient(180deg, hsl(262 62% 95%) 0%, hsl(262 55% 92%) 100%);
-    --gradient-primary: linear-gradient(135deg, hsl(267 46% 17%), hsl(267 40% 31%));
-    --gradient-card: linear-gradient(145deg, hsl(265 60% 99%) 0%, hsl(262 60% 97%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(290 40% 96%) 100%);
+    --gradient-primary: linear-gradient(135deg, #54105a, #6e1882);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(290 40% 98%) 100%);
 
-    --shadow-soft: 0 4px 20px -4px hsl(267 46% 17% / 0.10);
-    --shadow-elegant: 0 20px 60px -20px hsl(267 46% 17% / 0.25);
+    --shadow-soft: 0 4px 20px -4px rgba(30,11,32,.06);
+    --shadow-elegant: 0 20px 60px -20px rgba(84,16,90,.25);
     --shadow-glow: 0 0 40px hsl(280 60% 75% / 0.35);
 
     --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -134,4 +134,30 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+:root {
+  /* Haven Vertex brand tokens */
+  --hv-plum-primary: #54105a;
+  --hv-purple-royal: #6e1882;
+  --hv-violet-radiant: #9b4dca;
+  --hv-gold-champagne: #d4af37;
+  --hv-gold-hover: #c09b28;
+  --hv-white: #ffffff;
+  --hv-ink-charcoal: #1e0b20;
+  --hv-ink-muted: #5c4a5e;
+  --hv-border-subtle: rgba(84, 16, 90, 0.14);
+  --hv-gradient-plum: linear-gradient(135deg, #54105a 0%, #6e1882 50%, #9b4dca 100%);
+  --hv-gradient-gold: linear-gradient(135deg, #d4af37 0%, #e5c453 100%);
+  --hv-btn-primary-bg: var(--hv-plum-primary);
+  --hv-btn-primary-hover: var(--hv-purple-royal);
+  --hv-btn-primary-text: var(--hv-white);
+  --hv-btn-cta-bg: var(--hv-gold-champagne);
+  --hv-btn-cta-hover: var(--hv-gold-hover);
+  --hv-btn-cta-text: var(--hv-ink-charcoal);
+  --hv-surface-canvas: var(--hv-white);
+  --hv-surface-dark: var(--hv-plum-primary);
+  --hv-radius-sm: 6px;
+  --hv-radius-md: 12px;
+  --hv-shadow-card: 0 8px 24px rgba(30, 11, 32, 0.06);
 }
