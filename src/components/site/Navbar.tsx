@@ -32,7 +32,8 @@ export const Navbar = () => {
               className="h-11 sm:h-12 w-auto object-contain"
             />
           ) : (
-            <span className="font-serif text-2xl text-ink">
+            <span className="flex items-center gap-2.5 font-serif text-2xl text-ink">
+              <img src="/emblem.png" alt="" aria-hidden="true" className="h-9 w-9 object-contain" />
               {siteSettings.siteName || "Haven Vertex"}
             </span>
           )}
