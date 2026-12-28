@@ -200,3 +200,14 @@
 .pv-review figcaption{display:flex;flex-direction:column;gap:2px;padding:16px 20px;font:400 14px "Inter",sans-serif;color:var(--pv-muted)}
 .pv-review figcaption b{font-weight:600;color:hsl(var(--ink))}
 @media (max-width:760px){.pv-reviews{grid-template-columns:1fr;max-width:320px;gap:18px;margin-top:28px}}
+
+.hv-promo{position:fixed;right:20px;bottom:20px;z-index:60;width:min(320px,calc(100vw - 40px));padding:22px 22px 20px;border-radius:20px;background:#fff;border:1px solid hsl(var(--border));box-shadow:0 24px 60px -20px rgba(30,11,32,.4);font-family:"Inter",sans-serif;animation:hv-promo-in .5s ease both}
+.hv-promo-x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:hsl(var(--muted-foreground))}
+.hv-promo-eyebrow{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--lavender-deep))}
+.hv-promo-title{margin:0;font:700 20px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;color:hsl(var(--ink))}
+.hv-promo-text{margin:8px 0 16px;font-size:14px;line-height:1.55;color:hsl(var(--muted-foreground))}
+.hv-promo-text b{color:hsl(var(--ink))}
+.hv-promo-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;height:46px;border-radius:999px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));font-weight:600;font-size:14px;text-decoration:none}
+.hv-promo-btn:hover{opacity:.9}
+@keyframes hv-promo-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hv-promo{animation:none}}
