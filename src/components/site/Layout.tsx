@@ -4,6 +4,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { RouteSeo } from "@/components/site/RouteSeo";
 import { FairyDust } from "@/components/site/FairyDust";
+import { PromoPopup } from "@/components/site/PromoPopup";
 
 // Scrolls to the top of the page whenever the route changes, since the
 // browser otherwise preserves scroll position across client-side navigations.
@@ -29,5 +30,6 @@ export const Layout = () => (
       </Suspense>
     </main>
     <Footer />
+    <PromoPopup />
   </>
 );
