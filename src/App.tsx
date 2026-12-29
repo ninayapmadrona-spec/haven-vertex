@@ -9,6 +9,7 @@ const About = lazy(() => import("./pages/About.tsx"));
 const Services = lazy(() => import("./pages/Services.tsx"));
 const Portfolio = lazy(() => import("./pages/Portfolio.tsx"));
 const Contact = lazy(() => import("./pages/Contact.tsx"));
+const Studio = lazy(() => import("./pages/Studio.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 const queryClient = new QueryClient();
@@ -27,6 +28,8 @@ const App = () => (
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<Suspense fallback={null}><NotFound /></Suspense>} />
           </Route>
+          {/* Interactive Website Studio: separate, standalone page (staging) */}
+          <Route path="/studio" element={<Suspense fallback={null}><Studio /></Suspense>} />
           {/* Retired pages (old VA kiosk + testimonials) send visitors home. */}
           <Route path="/kiosk" element={<Navigate to="/" replace />} />
           <Route path="/testimonials" element={<Navigate to="/" replace />} />
