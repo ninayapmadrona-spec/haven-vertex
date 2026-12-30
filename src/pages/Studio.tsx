@@ -35,15 +35,15 @@ const Fake = ({ children, className = "" }: { children: ReactNode; className?: s
 /* ---------- The five theme concepts (demo content only) ---------- */
 const Hospitality = () => (
   <>
-    <header className="tv-nav"><Fake className="tv-logo">Mesa &amp; Olive</Fake><nav><Fake>Menu</Fake><Fake>Story</Fake><Fake>Visit</Fake></nav><Fake className="tv-btn">Book a table</Fake></header>
-    <section className="tv-hero tv-split" data-step="0">
-      <div><p className="tv-eyebrow rv" style={d(0)}>Wood-fired kitchen · Wine bar</p><h3 className="tv-h1 rv" style={d(1)}>Slow food, <em>shared</em> tables.</h3><p className="tv-lead rv" style={d(2)}>Seasonal plates from a wood fire, local wine and a room that feels like home.</p><div className="tv-row rv" style={d(3)}><Fake className="tv-btn">Reserve</Fake><Fake className="tv-link">See the menu →</Fake></div></div>
-      <div className="tv-arch rv" style={d(2)}><PlateArt /></div>
+    <header className="tv-nav mo-nav"><Fake className="tv-logo mo-logo">Mesa &amp; Olive<small>Modern Bistro</small></Fake><nav><Fake>Home</Fake><Fake>Our Story</Fake><Fake>Menu</Fake><Fake>What's On</Fake><Fake>Contact</Fake></nav><Fake className="tv-btn mo-btn">Book a table</Fake></header>
+    <section className="mo-hero" data-step="0" style={{ backgroundImage: "linear-gradient(90deg,rgba(30,24,16,.72),rgba(30,24,16,.15) 70%),url(/studio/mo-hero.jpg)" }}>
+      <p className="rv" style={d(0)}>Welcome to</p><h3 className="rv" style={d(1)}>Mesa &amp; Olive</h3><p className="mo-tag rv" style={d(2)}>Eat · Drink · Gather</p>
+      <p className="mo-lead rv" style={d(3)}>A modern bistro inspired by fresh ingredients, seasonal flavours and great company.</p>
+      <Fake className="tv-btn mo-btn rv">Book a table →</Fake>
     </section>
-    <section className="tv-sec" data-step="1"><h4 className="tv-h2 rv" style={d(0)}>Tonight's table</h4>
-      {[["Charred leeks, whipped feta, hazelnut", "18"], ["Wood-fired flatbread, olives, rosemary", "16"], ["Slow lamb shoulder, salsa verde", "38"], ["Burnt honey tart, crème fraîche", "14"]].map(([a, p], i) => <div className="tv-menu rv" style={d(i + 1)} key={a}><span>{a}</span><i /><b>{p}</b></div>)}
-    </section>
-    <section className="tv-sec tv-band" data-step="2"><div className="rv" style={d(0)}><p className="tv-eyebrow">Open Wed–Sun</p><h4 className="tv-h2">Dinner from 5pm. Long lunches on Sunday.</h4></div><Fake className="tv-btn rv">Book a table</Fake></section>
+    <section className="mo-seasonal" data-step="1"><img src="/studio/mo-salmon.jpg" alt="Seared salmon on risotto" /><div className="rv" style={d(0)}><span className="mo-leaf" aria-hidden="true">❦</span><h4>Seasonal Dishes.<br />Local Ingredients.</h4><p>A thoughtfully curated menu that celebrates fresh, local produce and timeless favourites.</p><Fake className="mo-ghost">Explore our menu</Fake></div><img src="/studio/mo-pasta.jpg" alt="Tagliatelle with parmesan" /></section>
+    <section className="mo-story" data-step="2"><div className="rv" style={d(0)}><small>Our story</small><h4>A Bistro for<br />Good Company</h4><p>Mesa &amp; Olive was created for people who appreciate good food, great company and a relaxed, welcoming atmosphere.</p><Fake className="mo-ghost light">Our story</Fake></div><img src="/studio/mo-story.jpg" alt="Dining room" /></section>
+    <section className="mo-visit"><div><b>Open Wed–Sun</b><span>Dinner from 5pm · Long lunches on Sunday</span></div><Fake className="tv-btn mo-btn">Book a table</Fake></section>
   </>
 );
 

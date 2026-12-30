@@ -252,3 +252,31 @@
 @keyframes tvb{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 .st-boards button.on{border-color:var(--ro);box-shadow:0 0 0 3px rgba(110,24,130,.2)}
 .st-linkbtn{border:0;background:none;padding:0;font:600 14px "Inter",sans-serif;color:var(--ro);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+
+/* Hospitality: Mesa & Olive */
+.mo-nav{background:var(--bg)}
+.mo-logo{font:500 22px/1 var(--hf)!important;font-style:normal!important;letter-spacing:0}
+.mo-logo small{display:block;margin-top:4px;font:500 8px var(--bf);letter-spacing:.28em;text-transform:uppercase}
+.mo-btn{background:var(--acc)!important;color:#fff!important;border-radius:var(--rb,3px)!important;font:600 11px var(--bf)!important;letter-spacing:.14em;text-transform:uppercase;padding:13px 22px!important;width:fit-content}
+.mo-hero{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:min(420px,70cqi);padding:48px clamp(18px,5cqi,52px);background-size:cover;background-position:center;color:#fff}
+.mo-hero p{margin:0;font:500 11px var(--bf);letter-spacing:.3em;text-transform:uppercase}
+.mo-hero h3{margin:4px 0 8px;font:500 clamp(36px,9cqi,64px)/1 var(--hf);color:#fff}
+.mo-hero .mo-tag{letter-spacing:.34em}
+.mo-hero .mo-lead{max-width:330px;margin:10px 0 18px;font:400 14px/1.6 var(--bf);letter-spacing:0;text-transform:none}
+.mo-seasonal{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;gap:0;margin:14px clamp(10px,2cqi,20px);background:var(--bg);border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(58,47,36,.08)}
+.mo-seasonal img{display:block;width:100%;height:100%;min-height:190px;object-fit:cover}
+.mo-seasonal>div{text-align:center;padding:22px 16px}
+.mo-leaf{color:var(--acc);font-size:20px}
+.mo-seasonal h4{margin:6px 0 10px;font:500 clamp(20px,4cqi,28px)/1.2 var(--hf);color:var(--fg)}
+.mo-seasonal p{margin:0 0 16px;font:400 11px/1.6 var(--bf);color:var(--mut)}
+.mo-ghost{display:inline-block;padding:11px 20px;border:1px solid var(--fg);border-radius:var(--rb,3px);font:600 10px var(--bf);letter-spacing:.16em;text-transform:uppercase;color:var(--fg)}
+.mo-ghost.light{border-color:#fff;color:#fff}
+.mo-story{display:grid;grid-template-columns:1fr 1.2fr;align-items:stretch;margin:0 clamp(10px,2cqi,20px) 14px;background:var(--acc);color:#fff;border-radius:6px;overflow:hidden}
+.mo-story>div{padding:34px clamp(18px,4cqi,40px)}
+.mo-story small{font:500 10px var(--bf);letter-spacing:.24em;text-transform:uppercase;opacity:.8}
+.mo-story h4{margin:8px 0 12px;font:500 clamp(22px,4.5cqi,32px)/1.15 var(--hf);color:#fff}
+.mo-story p{margin:0 0 18px;font:400 12px/1.6 var(--bf);opacity:.92}
+.mo-story img{display:block;width:100%;height:100%;min-height:200px;object-fit:cover}
+.mo-visit{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:22px clamp(18px,5cqi,52px) 34px;color:var(--fg)}
+.mo-visit b{display:block;font:500 20px var(--hf)}.mo-visit span{font:400 12px var(--bf);color:var(--mut)}
+@container stage (max-width:560px){.mo-seasonal{grid-template-columns:1fr}.mo-seasonal img{min-height:150px;max-height:190px}.mo-story{grid-template-columns:1fr}.mo-nav nav{display:none}}
