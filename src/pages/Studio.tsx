@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, FormEvent, MouseEvent, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "@/hooks/use-toast";
@@ -33,72 +33,166 @@ const d = (i: number) => ({ "--d": i }) as CSSProperties;
 const Fake = ({ children, className = "" }: { children: ReactNode; className?: string }) => <span className={className}>{children}</span>;
 
 /* ---------- The five theme concepts (demo content only) ---------- */
-const Hospitality = () => (
-  <>
-    <header className="tv-nav mo-nav"><Fake className="tv-logo mo-logo">Mesa &amp; Olive<small>Modern Bistro</small></Fake><nav><Fake>Home</Fake><Fake>Our Story</Fake><Fake>Menu</Fake><Fake>What's On</Fake><Fake>Contact</Fake></nav><Fake className="tv-btn mo-btn">Book a table</Fake></header>
+type VP = { page: string; go: (k: string) => void };
+type Item = [string, string?, string?];
+type PageDef = { k: string; label: string; kind: "story" | "list" | "cards" | "contact" | "tiles" | "shop"; eyebrow: string; title: string; intro: string; items?: Item[]; img?: string; art?: ReactNode; blobs?: boolean };
+
+const Nb = ({ k, label, page, go, cls = "" }: { k: string; label: string; page: string; go: (k: string) => void; cls?: string }) => (
+  <button type="button" className={`tv-nb ${cls} ${page === k ? "on" : ""}`} aria-current={page === k ? "page" : undefined} onClick={() => go(k)}>{label}</button>
+);
+const Act = ({ k, go, children, cls = "tv-btn" }: { k: string; go: (k: string) => void; children: ReactNode; cls?: string }) => (
+  <button type="button" className={cls} onClick={() => go(k)}>{children}</button>
+);
+const ContactForm = ({ cta, lines }: { cta: string; lines: string[] }) => {
+  const [ok, setOk] = useState(false);
+  return (
+    <div className="tv-contact rv" style={d(1)}>
+      <div className="tv-info">{lines.map((l) => <p key={l}>{l}</p>)}</div>
+      {ok ? <div className="tv-form"><h5>Thank you.</h5><p>This is a demo, so nothing was sent. On your website this form emails you.</p></div> : (
+        <form className="tv-form" onSubmit={(e) => { e.preventDefault(); setOk(true); }}>
+          <label>Name<input aria-label="Name" /></label><label>Email<input type="email" aria-label="Email" /></label><label>Message<textarea rows={3} aria-label="Message" /></label>
+          <button type="submit" className="tv-btn">{cta}</button>
+        </form>
+      )}
+    </div>
+  );
+};
+const SubPage = ({ def, go, art, to, label }: { def: PageDef; go: (k: string) => void; art?: ReactNode; to: string; label: string }) => (
+  <section className="tv-sec tv-sub" data-step="x">
+    <p className="tv-eyebrow rv" style={d(0)}>{def.eyebrow}</p>
+    <h3 className="tv-h1 sm rv" style={d(1)}>{def.title}</h3>
+    <p className="tv-lead rv" style={d(2)}>{def.intro}</p>
+    {def.kind === "story" && <div className="tv-storygrid rv" style={d(3)}><div>{(def.items || []).map(([a, b]) => <div key={a} className="tv-fact"><h5>{a}</h5><p>{b}</p></div>)}</div><div className="tv-storyimg">{def.img ? <img src={def.img} alt="" /> : art}</div></div>}
+    {def.kind === "list" && <div className="rv" style={d(3)}>{(def.items || []).map(([a, p]) => <div className="tv-menu" key={a}><span>{a}</span><i /><b>{p}</b></div>)}</div>}
+    {def.kind === "cards" && <div className="tv-cards3">{(def.items || []).map(([a, b, c], i) => <div className="tv-card rv" style={d(i + 3)} key={a}><i /><h5>{a}</h5><p>{b}</p>{c && <b>{c}</b>}</div>)}</div>}
+    {def.kind === "tiles" && <div className="tv-tiles">{(def.items || []).map(([a], i) => <div className={`tv-tile t${i % 4} rv`} style={d(i + 3)} key={a}><span>{a}</span></div>)}</div>}
+    {def.kind === "shop" && <div className="tv-grid4">{(def.items || []).map(([a, pr, c], i) => <div className="tv-prod rv" style={d(i + 3)} key={a}><div className="tv-prodimg">{def.blobs ? <BlobsArt /> : <BottleArt tone={c || "var(--acc)"} h={1 - (i % 3) * 0.12} />}</div><h5>{a}</h5><div><b>{pr}</b><button type="button" className="tv-add tv-nb">Add</button></div></div>)}</div>}
+    {def.kind === "contact" && <ContactForm cta={def.items?.[0]?.[0] || "Send"} lines={(def.items || []).slice(1).map(([a]) => a)} />}
+    {def.kind !== "contact" && def.items && def.k !== "bag" && <div className="tv-subcta rv" style={d(6)}><Act k={to} go={go}>{label}</Act></div>}
+  </section>
+);
+const Pages = ({ defs, page, go, art, to = "contact", label = "Get in touch" }: { defs: PageDef[]; page: string; go: (k: string) => void; art?: ReactNode; to?: string; label?: string }) => {
+  const def = defs.find((x) => x.k === page);
+  return def ? <SubPage def={def} go={go} art={art} to={to} label={label} /> : null;
+};
+
+/* Hospitality: Mesa & Olive */
+const HOS: PageDef[] = [
+  { k: "story", label: "Our Story", kind: "story", eyebrow: "Our story", title: "A bistro for good company.", intro: "Mesa & Olive was created for people who appreciate good food, great company and a relaxed, welcoming atmosphere.", img: "/studio/mo-story.jpg", items: [["Fresh and local", "We cook with what is in season and buy from growers we know by name."], ["Made to share", "Plates arrive when they are ready, so the table stays full and the conversation keeps going."], ["Warm, never fussy", "Good service means you feel looked after without noticing."]] },
+  { k: "menu", label: "Menu", kind: "list", eyebrow: "Menu", title: "Seasonal dishes. Local ingredients.", intro: "A short menu that changes with the market.", items: [["Seared salmon, saffron risotto, herbs", "32"], ["Tagliatelle, aged parmesan, black pepper", "26"], ["Wood-grilled lamb, olive jus", "38"], ["Burnt honey panna cotta, berries", "14"], ["House olives and warm bread", "9"]] },
+  { k: "events", label: "What's On", kind: "cards", eyebrow: "What's on", title: "Long lunches and late dinners.", intro: "A few reasons to come back this month.", items: [["Sunday long lunch", "Three courses to share, from 12pm.", "Sundays"], ["Wine and olive evening", "Local producers pour and talk.", "First Thursday"], ["Chef's table", "Eight seats, one set menu.", "Fridays"]] },
+  { k: "contact", label: "Contact", kind: "contact", eyebrow: "Contact", title: "Book a table.", intro: "Tell us when, and how many of you.", items: [["Request a table"], ["12 Harbour Lane"], ["Wed to Sun, from 5pm"], ["hello@mesaandolive.example"]] },
+];
+const Hospitality = ({ page, go }: VP) => (
+  <Fragment key={page}>
+    <header className="tv-nav mo-nav"><Nb k="home" page={page} go={go} cls="tv-logo mo-logo" label="Mesa & Olive" /><nav>{[["home", "Home"], ["story", "Our Story"], ["menu", "Menu"], ["events", "What's On"], ["contact", "Contact"]].map(([k, l]) => <Nb key={k} k={k} label={l} page={page} go={go} />)}</nav><Act k="contact" go={go} cls="tv-btn mo-btn">Book a table</Act></header>
+    {page === "home" ? (<>
     <section className="mo-hero" data-step="0" style={{ backgroundImage: "linear-gradient(90deg,rgba(30,24,16,.72),rgba(30,24,16,.15) 70%),url(/studio/mo-hero.jpg)" }}>
       <p className="rv" style={d(0)}>Welcome to</p><h3 className="rv" style={d(1)}>Mesa &amp; Olive</h3><p className="mo-tag rv" style={d(2)}>Eat · Drink · Gather</p>
       <p className="mo-lead rv" style={d(3)}>A modern bistro inspired by fresh ingredients, seasonal flavours and great company.</p>
-      <Fake className="tv-btn mo-btn rv">Book a table →</Fake>
+      <Act k="contact" go={go} cls="tv-btn mo-btn rv">Book a table →</Act>
     </section>
-    <section className="mo-seasonal" data-step="1"><img src="/studio/mo-salmon.jpg" alt="Seared salmon on risotto" /><div className="rv" style={d(0)}><span className="mo-leaf" aria-hidden="true">❦</span><h4>Seasonal Dishes.<br />Local Ingredients.</h4><p>A thoughtfully curated menu that celebrates fresh, local produce and timeless favourites.</p><Fake className="mo-ghost">Explore our menu</Fake></div><img src="/studio/mo-pasta.jpg" alt="Tagliatelle with parmesan" /></section>
-    <section className="mo-story" data-step="2"><div className="rv" style={d(0)}><small>Our story</small><h4>A Bistro for<br />Good Company</h4><p>Mesa &amp; Olive was created for people who appreciate good food, great company and a relaxed, welcoming atmosphere.</p><Fake className="mo-ghost light">Our story</Fake></div><img src="/studio/mo-story.jpg" alt="Dining room" /></section>
-    <section className="mo-visit"><div><b>Open Wed–Sun</b><span>Dinner from 5pm · Long lunches on Sunday</span></div><Fake className="tv-btn mo-btn">Book a table</Fake></section>
-  </>
+    <section className="mo-seasonal" data-step="1"><img src="/studio/mo-salmon.jpg" alt="Seared salmon on risotto" /><div className="rv" style={d(0)}><span className="mo-leaf" aria-hidden="true">❦</span><h4>Seasonal Dishes.<br />Local Ingredients.</h4><p>A thoughtfully curated menu that celebrates fresh, local produce and timeless favourites.</p><Act k="menu" go={go} cls="mo-ghost tv-nb">Explore our menu</Act></div><img src="/studio/mo-pasta.jpg" alt="Tagliatelle with parmesan" /></section>
+    <section className="mo-story" data-step="2"><div className="rv" style={d(0)}><small>Our story</small><h4>A Bistro for<br />Good Company</h4><p>Mesa &amp; Olive was created for people who appreciate good food, great company and a relaxed, welcoming atmosphere.</p><Act k="story" go={go} cls="mo-ghost light tv-nb">Our story</Act></div><img src="/studio/mo-story.jpg" alt="Dining room" /></section>
+    <section className="mo-visit"><div><b>Open Wed–Sun</b><span>Dinner from 5pm · Long lunches on Sunday</span></div><Act k="contact" go={go} cls="tv-btn mo-btn">Book a table</Act></section>
+    </>) : <Pages defs={HOS} page={page} go={go} label="Book a table" />}
+  </Fragment>
 );
 
-const Corporate = () => (
-  <>
-    <header className="tv-nav"><Fake className="tv-logo">Northline <b>Solar</b></Fake><nav><Fake>Solutions</Fake><Fake>Projects</Fake><Fake>About</Fake></nav><Fake className="tv-btn">Get a quote</Fake></header>
+/* Corporate: Northline Solar */
+const COR: PageDef[] = [
+  { k: "solutions", label: "Solutions", kind: "cards", eyebrow: "Solutions", title: "Everything from first call to switch-on.", intro: "One accountable team for commercial solar and storage.", items: [["Design & engineering", "Site modelling, approvals and grid applications handled."], ["Installation", "Accredited installers, safe sites and on-time delivery."], ["Battery storage", "Store what you generate and use it when rates peak."], ["Monitoring & care", "Live performance reports and fast service."], ["Finance options", "Lease, loan or buy outright."], ["EV charging", "Ready for your fleet or your staff."]] },
+  { k: "projects", label: "Projects", kind: "cards", eyebrow: "Projects", title: "Rooftops we've put to work.", intro: "A few recent commercial installs.", items: [["Hartley Cold Storage", "480 kW rooftop, 600 kWh battery.", "Saves $96k a year"], ["Westgate Logistics", "1.2 MW across three sheds.", "Payback in 3.8 years"], ["Cobalt Medical", "220 kW with backup power.", "Zero outages since"]] },
+  { k: "about", label: "About", kind: "story", eyebrow: "About us", title: "A small team that stays accountable.", intro: "We started Northline to make commercial solar simple to buy and easy to trust.", items: [["Accredited", "Every installer is trained and certified."], ["Local", "Based in the region we serve."], ["Long term", "We monitor and maintain every system we build."]] },
+  { k: "contact", label: "Contact", kind: "contact", eyebrow: "Contact", title: "Get a quote.", intro: "Tell us about your site and we will reply within one business day.", items: [["Request a quote"], ["Level 2, 40 Wharf Road"], ["Mon to Fri, 8am to 5pm"], ["quotes@northline.example"]] },
+];
+const Corporate = ({ page, go }: VP) => (
+  <Fragment key={page}>
+    <header className="tv-nav"><Nb k="home" page={page} go={go} cls="tv-logo" label="Northline Solar" /><nav>{[["solutions", "Solutions"], ["projects", "Projects"], ["about", "About"], ["contact", "Contact"]].map(([k, l]) => <Nb key={k} k={k} label={l} page={page} go={go} />)}</nav><Act k="contact" go={go}>Get a quote</Act></header>
+    {page === "home" ? (<>
     <section className="tv-hero tv-split" data-step="0">
-      <div><p className="tv-eyebrow rv" style={d(0)}>Commercial solar · Battery storage</p><h3 className="tv-h1 rv" style={d(1)}>Power your business with certainty.</h3><p className="tv-lead rv" style={d(2)}>Design, install and monitoring for commercial rooftops, with one team accountable from first call to final switch-on.</p><div className="tv-row rv" style={d(3)}><Fake className="tv-btn">Book a site assessment</Fake><Fake className="tv-link">View projects →</Fake></div></div>
+      <div><p className="tv-eyebrow rv" style={d(0)}>Commercial solar · Battery storage</p><h3 className="tv-h1 rv" style={d(1)}>Power your business with certainty.</h3><p className="tv-lead rv" style={d(2)}>Design, install and monitoring for commercial rooftops, with one team accountable from first call to final switch-on.</p><div className="tv-row rv" style={d(3)}><Act k="contact" go={go}>Book a site assessment</Act><Act k="projects" go={go} cls="tv-link tv-nb">View projects →</Act></div></div>
       <div className="tv-card-art rv" style={d(2)}><SolarArt /></div>
     </section>
     <section className="tv-stats">{[["12 MW", "installed"], ["98%", "system uptime"], ["300+", "completed projects"]].map(([a, b], i) => <div className="rv" style={d(i)} key={a}><b>{a}</b><span>{b}</span></div>)}</section>
-    <section className="tv-sec" data-step="1"><h4 className="tv-h2 rv" style={d(0)}>What we deliver</h4><div className="tv-cards3">{[["Design & engineering", "Site-specific modelling and approvals handled."], ["Installation", "Accredited installers, safe and on schedule."], ["Monitoring & care", "Live performance reports and fast service."]].map(([a, b], i) => <div className="tv-card rv" style={d(i + 1)} key={a}><i /><h5>{a}</h5><p>{b}</p></div>)}</div></section>
-    <section className="tv-sec tv-cta" data-step="2"><h4 className="tv-h2">Ready to talk about your roof?</h4><Fake className="tv-btn">Get a quote</Fake></section>
-  </>
+    <section className="tv-sec" data-step="1"><h4 className="tv-h2 rv" style={d(0)}>What we deliver</h4><div className="tv-cards3">{[["Design & engineering", "Site-specific modelling and approvals handled."], ["Installation", "Accredited installers, safe and on schedule."], ["Monitoring & care", "Live performance reports and fast service."]].map(([a, b], i) => <button type="button" onClick={() => go("solutions")} className="tv-card tv-cardbtn rv" style={d(i + 1)} key={a}><i /><h5>{a}</h5><p>{b}</p></button>)}</div></section>
+    <section className="tv-sec tv-cta" data-step="2"><h4 className="tv-h2">Ready to talk about your roof?</h4><Act k="contact" go={go}>Get a quote</Act></section>
+    </>) : <Pages defs={COR} page={page} go={go} art={<SolarArt />} />}
+  </Fragment>
 );
 
-const Creative = () => (
-  <>
-    <header className="tv-nav"><Fake className="tv-logo">Studio Marlo*</Fake><nav><Fake>Work</Fake><Fake>Shop</Fake><Fake>Hello</Fake></nav><Fake className="tv-btn">Let's talk</Fake></header>
+/* Creative: Studio Marlo */
+const CRE: PageDef[] = [
+  { k: "work", label: "Work", kind: "tiles", eyebrow: "Work", title: "Things we're proud of.", intro: "Brands, packaging and social for small businesses with big taste.", items: [["Bloom Tea"], ["Kōbo Ceramics"], ["Sunday Salon"], ["Wild Ferment"], ["Fieldnote Books"], ["Little Orchard"], ["Paper & Pine"], ["Honey Road"]] },
+  { k: "shop", label: "Shop", kind: "shop", blobs: true, eyebrow: "Shop", title: "Prints and goods.", intro: "Small runs, made by hand.", items: [["Bloom print", "$32", "var(--acc)"], ["Sticker pack", "$12", "var(--acc2)"], ["Tote bag", "$28", "#ffd23f"], ["Zine no. 4", "$16", "var(--acc)"]] },
+  { k: "hello", label: "Hello", kind: "contact", eyebrow: "Hello", title: "Got a project in mind?", intro: "Tell us a little. We reply to every message.", items: [["Say hello"], ["studio@marlo.example"], ["Booking for next month"], ["Based online, working worldwide"]] },
+];
+const Creative = ({ page, go }: VP) => (
+  <Fragment key={page}>
+    <header className="tv-nav"><Nb k="home" page={page} go={go} cls="tv-logo" label="Studio Marlo*" /><nav>{[["work", "Work"], ["shop", "Shop"], ["hello", "Hello"]].map(([k, l]) => <Nb key={k} k={k} label={l} page={page} go={go} />)}</nav><Act k="hello" go={go}>Let's talk</Act></header>
+    {page === "home" ? (<>
     <section className="tv-hero tv-split" data-step="0">
-      <div><p className="tv-eyebrow rv" style={d(0)}>Brand · Illustration · Social</p><h3 className="tv-h1 rv" style={d(1)}>We make things people <u>remember.</u></h3><p className="tv-lead rv" style={d(2)}>A small studio for brands that would rather be loved than liked.</p><div className="tv-row rv" style={d(3)}><Fake className="tv-btn">See our work</Fake></div></div>
+      <div><p className="tv-eyebrow rv" style={d(0)}>Brand · Illustration · Social</p><h3 className="tv-h1 rv" style={d(1)}>We make things people <u>remember.</u></h3><p className="tv-lead rv" style={d(2)}>A small studio for brands that would rather be loved than liked.</p><div className="tv-row rv" style={d(3)}><Act k="work" go={go}>See our work</Act></div></div>
       <div className="tv-blob rv" style={d(2)}><BlobsArt /></div>
     </section>
     <div className="tv-ticker" aria-hidden="true"><span>Branding ✺ Packaging ✺ Social ✺ Websites ✺ Branding ✺ Packaging ✺ Social ✺ Websites ✺</span></div>
-    <section className="tv-sec" data-step="1"><h4 className="tv-h2 rv" style={d(0)}>Recent work</h4><div className="tv-tiles">{["Bloom Tea", "Kōbo Ceramics", "Sunday Salon", "Wild Ferment"].map((t, i) => <div className={`tv-tile t${i} rv`} style={d(i + 1)} key={t}><span>{t}</span></div>)}</div></section>
-    <section className="tv-sec tv-cta" data-step="2"><h4 className="tv-h2">Got a project in mind?</h4><Fake className="tv-btn">Say hello</Fake></section>
-  </>
+    <section className="tv-sec" data-step="1"><h4 className="tv-h2 rv" style={d(0)}>Recent work</h4><div className="tv-tiles">{["Bloom Tea", "Kōbo Ceramics", "Sunday Salon", "Wild Ferment"].map((t, i) => <button type="button" onClick={() => go("work")} className={`tv-tile t${i} rv`} style={d(i + 1)} key={t}><span>{t}</span></button>)}</div></section>
+    <section className="tv-sec tv-cta" data-step="2"><h4 className="tv-h2">Got a project in mind?</h4><Act k="hello" go={go}>Say hello</Act></section>
+    </>) : <Pages defs={CRE} page={page} go={go} to="hello" label="Say hello" />}
+  </Fragment>
 );
 
-const Ecommerce = () => (
-  <>
+/* E-commerce: Maison Aure */
+const ECO: PageDef[] = [
+  { k: "shop", label: "Shop", kind: "shop", eyebrow: "Shop all", title: "The full collection.", intro: "Simple routines, clean ingredients.", items: [["Gentle Cleanser", "$34", "var(--acc)"], ["Barrier Serum", "$58", "var(--acc2)"], ["Daily Cream", "$46", "#d9c3b4"], ["Night Oil", "$52", "var(--acc)"], ["Eye Balm", "$38", "var(--acc2)"], ["Mist Toner", "$28", "#d9c3b4"], ["Clay Mask", "$36", "var(--acc)"], ["Lip Salve", "$16", "var(--acc2)"]] },
+  { k: "rituals", label: "Rituals", kind: "cards", eyebrow: "Rituals", title: "Three steps, morning and night.", intro: "Not sure where to start? Begin here.", items: [["Cleanse", "Lift the day away without stripping.", "Gentle Cleanser"], ["Treat", "Barrier-building actives that calm.", "Barrier Serum"], ["Protect", "Seal it in and let it work.", "Daily Cream"]] },
+  { k: "journal", label: "Journal", kind: "cards", eyebrow: "Journal", title: "Notes on skin and slow living.", intro: "Short reads from our formulators.", items: [["Why barrier care matters", "A five minute read."], ["Ingredients we avoid", "And why we avoid them."], ["Your first two weeks", "What to expect and when."]] },
+  { k: "bag", label: "Bag (2)", kind: "list", eyebrow: "Your bag", title: "Two items.", intro: "Free shipping applies to this order.", items: [["Gentle Cleanser × 1", "$34"], ["Barrier Serum × 1", "$58"], ["Subtotal", "$92"]] },
+  { k: "contact", label: "Contact", kind: "contact", eyebrow: "Contact", title: "Questions about your order?", intro: "We usually reply the same day.", items: [["Send message"], ["care@maisonaure.example"], ["Mon to Fri, 9am to 5pm"], ["Returns within 30 days"]] },
+];
+const Ecommerce = ({ page, go }: VP) => (
+  <Fragment key={page}>
     <div className="tv-promo">Free shipping on orders over $60</div>
-    <header className="tv-nav"><Fake className="tv-logo">MAISON AURE</Fake><nav><Fake>Shop</Fake><Fake>Rituals</Fake><Fake>Journal</Fake></nav><Fake className="tv-cart">Bag (2)</Fake></header>
+    <header className="tv-nav"><Nb k="home" page={page} go={go} cls="tv-logo" label="MAISON AURE" /><nav>{[["shop", "Shop"], ["rituals", "Rituals"], ["journal", "Journal"]].map(([k, l]) => <Nb key={k} k={k} label={l} page={page} go={go} />)}</nav><Nb k="bag" page={page} go={go} cls="tv-cart" label="Bag (2)" /></header>
+    {page === "home" ? (<>
     <section className="tv-hero tv-split" data-step="0">
-      <div><p className="tv-eyebrow rv" style={d(0)}>New · The Calm Collection</p><h3 className="tv-h1 rv" style={d(1)}>Skincare, simplified.</h3><p className="tv-lead rv" style={d(2)}>Three steps, clean ingredients and results you can see in two weeks.</p><div className="tv-row rv" style={d(3)}><Fake className="tv-btn">Shop the collection</Fake></div></div>
+      <div><p className="tv-eyebrow rv" style={d(0)}>New · The Calm Collection</p><h3 className="tv-h1 rv" style={d(1)}>Skincare, simplified.</h3><p className="tv-lead rv" style={d(2)}>Three steps, clean ingredients and results you can see in two weeks.</p><div className="tv-row rv" style={d(3)}><Act k="shop" go={go}>Shop the collection</Act></div></div>
       <div className="tv-shelf rv" style={d(2)}><BottleArt tone="var(--acc)" /><BottleArt tone="var(--acc2)" h={0.86} /><BottleArt tone="#d9c3b4" h={0.74} /></div>
     </section>
-    <section className="tv-sec" data-step="1"><h4 className="tv-h2 rv" style={d(0)}>Bestsellers</h4><div className="tv-grid4">{[["Gentle Cleanser", "$34", "var(--acc)"], ["Barrier Serum", "$58", "var(--acc2)"], ["Daily Cream", "$46", "#d9c3b4"], ["Night Oil", "$52", "var(--acc)"]].map(([a, p, c], i) => <div className="tv-prod rv" style={d(i + 1)} key={a}><div className="tv-prodimg"><BottleArt tone={c} /></div><h5>{a}</h5><div><b>{p}</b><Fake className="tv-add">Add</Fake></div></div>)}</div></section>
-    <section className="tv-sec tv-cta" data-step="2"><h4 className="tv-h2">Free shipping on orders over $60</h4><Fake className="tv-btn">Shop now</Fake></section>
-  </>
+    <section className="tv-sec" data-step="1"><h4 className="tv-h2 rv" style={d(0)}>Bestsellers</h4><div className="tv-grid4">{[["Gentle Cleanser", "$34", "var(--acc)"], ["Barrier Serum", "$58", "var(--acc2)"], ["Daily Cream", "$46", "#d9c3b4"], ["Night Oil", "$52", "var(--acc)"]].map(([a, p, c], i) => <div className="tv-prod rv" style={d(i + 1)} key={a}><div className="tv-prodimg"><BottleArt tone={c} /></div><h5>{a}</h5><div><b>{p}</b><Act k="bag" go={go} cls="tv-add tv-nb">Add</Act></div></div>)}</div></section>
+    <section className="tv-sec tv-cta" data-step="2"><h4 className="tv-h2">Free shipping on orders over $60</h4><Act k="shop" go={go}>Shop now</Act></section>
+    </>) : <Pages defs={ECO} page={page} go={go} />}
+  </Fragment>
 );
 
-const Property = () => (
-  <>
-    <header className="tv-nav"><Fake className="tv-logo">HALDEN &amp; CO</Fake><nav><Fake>Buy</Fake><Fake>Rent</Fake><Fake>Sell</Fake></nav><Fake className="tv-btn">Book an appraisal</Fake></header>
+/* Property: Halden & Co */
+const PRO: PageDef[] = [
+  { k: "buy", label: "Buy", kind: "cards", eyebrow: "Buy", title: "Homes for sale.", intro: "Handpicked listings across the region.", items: [["Harbour Rise", "4 bed · 3 bath · 2 car", "$1,285,000"], ["The Courtyard House", "3 bed · 2 bath · 2 car", "$965,000"], ["Ridge Street Residence", "5 bed · 3 bath · 3 car", "$1,450,000"], ["Mill Cottage", "2 bed · 1 bath · 1 car", "$720,000"], ["Garden Terrace", "3 bed · 2 bath · 1 car", "$840,000"], ["Bayview Apartment", "2 bed · 2 bath · 1 car", "$690,000"]] },
+  { k: "rent", label: "Rent", kind: "cards", eyebrow: "Rent", title: "Homes to rent.", intro: "Well kept homes, looked after by a local team.", items: [["Lane Cove Unit", "2 bed · 1 bath", "$620 per week"], ["Wickham Townhouse", "3 bed · 2 bath", "$780 per week"], ["Honeysuckle Loft", "1 bed · 1 bath", "$540 per week"]] },
+  { k: "sell", label: "Sell", kind: "contact", eyebrow: "Sell", title: "Thinking of selling?", intro: "Book a free appraisal and we will visit within the week.", items: [["Book an appraisal"], ["Free, no obligation"], ["Local sales team since 2004"], ["sell@halden.example"]] },
+];
+const Property = ({ page, go }: VP) => (
+  <Fragment key={page}>
+    <header className="tv-nav"><Nb k="home" page={page} go={go} cls="tv-logo" label="HALDEN & CO" /><nav>{[["buy", "Buy"], ["rent", "Rent"], ["sell", "Sell"]].map(([k, l]) => <Nb key={k} k={k} label={l} page={page} go={go} />)}</nav><Act k="sell" go={go}>Book an appraisal</Act></header>
+    {page === "home" ? (<>
     <section className="tv-hero tv-stack" data-step="0">
       <div className="tv-photo rv" style={d(0)}><HouseArt /></div>
-      <div className="tv-find rv" style={d(2)}><p className="tv-eyebrow">Find your next address</p><h3 className="tv-h1">Homes with room to breathe.</h3><div className="tv-search"><Fake>Buy</Fake><Fake>Newcastle region</Fake><Fake>$800k – $1.4m</Fake><Fake className="tv-btn">Search</Fake></div></div>
+      <div className="tv-find rv" style={d(2)}><p className="tv-eyebrow">Find your next address</p><h3 className="tv-h1">Homes with room to breathe.</h3><div className="tv-search"><Fake>Buy</Fake><Fake>Newcastle region</Fake><Fake>$800k – $1.4m</Fake><Act k="buy" go={go}>Search</Act></div></div>
     </section>
-    <section className="tv-sec" data-step="1"><h4 className="tv-h2 rv" style={d(0)}>Featured listings</h4><div className="tv-cards3">{[["Harbour Rise", "4 bed · 3 bath · 2 car", "$1,285,000"], ["The Courtyard House", "3 bed · 2 bath · 2 car", "$965,000"], ["Ridge Street Residence", "5 bed · 3 bath · 3 car", "$1,450,000"]].map(([a, b, p], i) => <div className="tv-card tv-list rv" style={d(i + 1)} key={a}><div className="tv-listimg" /><h5>{a}</h5><p>{b}</p><b>{p}</b></div>)}</div></section>
-    <section className="tv-sec tv-cta" data-step="2"><h4 className="tv-h2">Thinking of selling?</h4><Fake className="tv-btn">Book an appraisal</Fake></section>
-  </>
+    <section className="tv-sec" data-step="1"><h4 className="tv-h2 rv" style={d(0)}>Featured listings</h4><div className="tv-cards3">{[["Harbour Rise", "4 bed · 3 bath · 2 car", "$1,285,000"], ["The Courtyard House", "3 bed · 2 bath · 2 car", "$965,000"], ["Ridge Street Residence", "5 bed · 3 bath · 3 car", "$1,450,000"]].map(([a, b, p], i) => <button type="button" onClick={() => go("buy")} className="tv-card tv-list tv-cardbtn rv" style={d(i + 1)} key={a}><div className="tv-listimg" /><h5>{a}</h5><p>{b}</p><b>{p}</b></button>)}</div></section>
+    <section className="tv-sec tv-cta" data-step="2"><h4 className="tv-h2">Thinking of selling?</h4><Act k="sell" go={go}>Book an appraisal</Act></section>
+    </>) : <Pages defs={PRO} page={page} go={go} to="sell" label="Book an appraisal" />}
+  </Fragment>
 );
 
-const VIEWS: Record<ThemeId, () => JSX.Element> = { hos: Hospitality, cor: Corporate, cre: Creative, eco: Ecommerce, pro: Property };
+const PAGES: Record<ThemeId, string[][]> = {
+  hos: [["home", "Home"], ["story", "Our Story"], ["menu", "Menu"], ["events", "What's On"], ["contact", "Contact"]],
+  cor: [["home", "Home"], ["solutions", "Solutions"], ["projects", "Projects"], ["about", "About"], ["contact", "Contact"]],
+  cre: [["home", "Home"], ["work", "Work"], ["shop", "Shop"], ["hello", "Hello"]],
+  eco: [["home", "Home"], ["shop", "Shop"], ["rituals", "Rituals"], ["journal", "Journal"], ["bag", "Bag"]],
+  pro: [["home", "Home"], ["buy", "Buy"], ["rent", "Rent"], ["sell", "Sell"]],
+};
+const VIEWS: Record<ThemeId, (p: VP) => JSX.Element> = { hos: Hospitality, cor: Corporate, cre: Creative, eco: Ecommerce, pro: Property };
 
 const KEY = (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) || "f05e4f0f-cbb4-45ca-9f3b-193145b7fe3c";
 const FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;700;800&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Jost:wght@400;500;600&family=Marcellus&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&family=Montserrat:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Lora:wght@500;700&family=DM+Serif+Display&display=swap";
@@ -136,6 +230,7 @@ const Studio = () => {
   const [panel, setPanel] = useState(false);
   const [copied, setCopied] = useState("");
   const [board, setBoard] = useState<number | null>(null);
+  const [pages, setPages] = useState<Record<ThemeId, string>>({ hos: "home", cor: "home", cre: "home", eco: "home", pro: "home" });
 
   useEffect(() => {
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = FONTS; document.head.appendChild(l);
@@ -146,6 +241,7 @@ const Studio = () => {
 
   const pick = useCallback((i: number, from?: MouseEvent<HTMLElement>) => {
     setBoard(null);
+    setPages((p) => ({ ...p, [THEMES[i].id]: "home" }));
     const c = curRef.current;
     if (c === i) return;
     const st = stageRef.current?.getBoundingClientRect();
@@ -195,13 +291,19 @@ const Studio = () => {
     try { await navigator.clipboard.writeText(settingsText); setCopied("Copied. Paste it to Claude to make it permanent."); } catch { setCopied("Select the text below and copy it."); }
   };
 
+  const goPage = (k: string) => {
+    setPages((p) => ({ ...p, [THEMES[curRef.current].id]: k }));
+    stageRef.current?.querySelector<HTMLElement>(".tv:not(.tv-old)")?.scrollTo({ top: 0 });
+  };
+  const noop = () => undefined;
   const openBoard = (i: number) => {
     setTouring(false); setBoard(i);
     stageRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
   const showStep = (i: number) => {
-    setStep(i);
+    setStep(i); setBoard(null);
+    setPages((p) => ({ ...p, [t.id]: "home" }));
     stageRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     window.setTimeout(() => {
       const layer = stageRef.current?.querySelector<HTMLElement>(".tv:not(.tv-old)");
@@ -261,8 +363,8 @@ const Studio = () => {
             <div className="st-chrome" aria-hidden="true"><i /><i /><i /><span>{board !== null ? "design-collection.com" : `${t.name.toLowerCase().replace(/[^a-z]+/g, "-")}-demo.com`}</span></div>
             <div className="st-stage" ref={stageRef} tabIndex={0} aria-label={`${t.name} website preview. Scroll inside to explore.`}>
               {board !== null && <div className="tv-board" tabIndex={0}><img src={BOARDS[board][0]} alt={BOARDS[board][1]} /></div>}
-              {board === null && Prev && <div key={`p${anim}`} className={`tv tv-${THEMES[prev!].id} tv-old`} style={lay(THEMES[prev!])}><Prev /></div>}
-              {board === null && <div key={`c${anim}`} className={`tv tv-${t.id} ${prev !== null ? "tv-new" : ""}`} style={lay(t, { "--ox": `${origin[0]}%`, "--oy": `${origin[1]}%` } as CSSProperties)}><Cur /></div>}
+              {board === null && Prev && <div key={`p${anim}`} className={`tv tv-${THEMES[prev!].id} tv-old`} style={lay(THEMES[prev!])}><Prev page={pages[THEMES[prev!].id]} go={noop} /></div>}
+              {board === null && <div key={`c${anim}`} className={`tv tv-${t.id} ${prev !== null ? "tv-new" : ""}`} style={lay(t, { "--ox": `${origin[0]}%`, "--oy": `${origin[1]}%` } as CSSProperties)}><Cur page={pages[t.id]} go={goPage} /></div>}
             </div>
           </div>
 
