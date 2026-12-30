@@ -297,11 +297,6 @@ const Studio = () => {
     stageRef.current?.querySelector<HTMLElement>(".tv:not(.tv-old)")?.scrollTo({ top: 0 });
   };
   const noop = () => undefined;
-  const openBoard = (i: number) => {
-    setTouring(false); setBoard(i);
-    stageRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-  };
-
   const showStep = (i: number) => {
     setStep(i); setBoard(null);
     setPages((p) => ({ ...p, [t.id]: "home" }));
@@ -374,13 +369,7 @@ const Studio = () => {
             <span className="sw big" aria-label="Palette">{swatches.map((c) => <i key={c} style={{ background: c }} title={c} />)}</span>
             <a className="st-btn gold" href="#contact" onClick={(e) => { setForm((f) => ({ ...f, style: t.name })); go("contact")(e); }}>I want this style</a>
           </div>
-          <div className="st-coll">
-            <p className="st-eyebrow">Design collection · Vol. 01</p>
-            <div className="st-boards">
-              {BOARDS.map(([src, alt], i) => <button key={src} type="button" className={board === i ? "on" : ""} onClick={() => openBoard(i)} aria-label={`View in preview: ${alt}`}><img src={src} alt={alt} loading="lazy" /></button>)}
-            </div>
-          </div>
-          <p className="st-fine">Demo businesses. Tap a board to view it in the desktop or mobile preview.</p>
+          <p className="st-fine">Demo businesses. Illustrations stand in for photography.</p>
         </div>
       </section>
 
