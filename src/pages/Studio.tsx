@@ -135,7 +135,7 @@ const Studio = () => {
   });
   const [panel, setPanel] = useState(false);
   const [copied, setCopied] = useState("");
-  const [box, setBox] = useState<number | null>(null);
+  const [board, setBoard] = useState<number | null>(null);
 
   useEffect(() => {
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = FONTS; document.head.appendChild(l);
@@ -145,6 +145,7 @@ const Studio = () => {
   }, []);
 
   const pick = useCallback((i: number, from?: MouseEvent<HTMLElement>) => {
+    setBoard(null);
     const c = curRef.current;
     if (c === i) return;
     const st = stageRef.current?.getBoundingClientRect();
@@ -192,6 +193,11 @@ const Studio = () => {
   const settingsText = JSON.stringify({ theme: t.name, ...effective, buttonShape: (edits[t.id]?.rb && Object.keys(RB).find((k) => RB[k] === edits[t.id]!.rb)) || "default" }, null, 2);
   const copy = async () => {
     try { await navigator.clipboard.writeText(settingsText); setCopied("Copied. Paste it to Claude to make it permanent."); } catch { setCopied("Select the text below and copy it."); }
+  };
+
+  const openBoard = (i: number) => {
+    setTouring(false); setBoard(i);
+    stageRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
   const showStep = (i: number) => {
@@ -252,25 +258,26 @@ const Studio = () => {
           </div>
 
           <div className={`st-device ${device}`}>
-            <div className="st-chrome" aria-hidden="true"><i /><i /><i /><span>{t.name.toLowerCase().replace(/[^a-z]+/g, "-")}-demo.com</span></div>
+            <div className="st-chrome" aria-hidden="true"><i /><i /><i /><span>{board !== null ? "design-collection.com" : `${t.name.toLowerCase().replace(/[^a-z]+/g, "-")}-demo.com`}</span></div>
             <div className="st-stage" ref={stageRef} tabIndex={0} aria-label={`${t.name} website preview. Scroll inside to explore.`}>
-              {Prev && <div key={`p${anim}`} className={`tv tv-${THEMES[prev!].id} tv-old`} style={lay(THEMES[prev!])}><Prev /></div>}
-              <div key={`c${anim}`} className={`tv tv-${t.id} ${prev !== null ? "tv-new" : ""}`} style={lay(t, { "--ox": `${origin[0]}%`, "--oy": `${origin[1]}%` } as CSSProperties)}><Cur /></div>
+              {board !== null && <div className="tv-board" tabIndex={0}><img src={BOARDS[board][0]} alt={BOARDS[board][1]} /></div>}
+              {board === null && Prev && <div key={`p${anim}`} className={`tv tv-${THEMES[prev!].id} tv-old`} style={lay(THEMES[prev!])}><Prev /></div>}
+              {board === null && <div key={`c${anim}`} className={`tv tv-${t.id} ${prev !== null ? "tv-new" : ""}`} style={lay(t, { "--ox": `${origin[0]}%`, "--oy": `${origin[1]}%` } as CSSProperties)}><Cur /></div>}
             </div>
           </div>
 
           <div className="st-info">
-            <div><h3>{t.name}</h3><p>{editMode && edits[t.id] ? `${effective.hf} + ${effective.bf}` : `${t.hf} + ${t.bf}`}</p></div>
+            <div><h3>{board !== null ? BOARDS[board][1] : t.name}</h3>{board !== null ? <p><button type="button" className="st-linkbtn" onClick={() => setBoard(null)}>← Back to {t.name} preview</button></p> : <p>{editMode && edits[t.id] ? `${effective.hf} + ${effective.bf}` : `${t.hf} + ${t.bf}`}</p>}</div>
             <span className="sw big" aria-label="Palette">{swatches.map((c) => <i key={c} style={{ background: c }} title={c} />)}</span>
             <a className="st-btn gold" href="#contact" onClick={(e) => { setForm((f) => ({ ...f, style: t.name })); go("contact")(e); }}>I want this style</a>
           </div>
           <div className="st-coll">
             <p className="st-eyebrow">Design collection · Vol. 01</p>
             <div className="st-boards">
-              {BOARDS.map(([src, alt], i) => <button key={src} type="button" onClick={() => setBox(i)} aria-label={`Open: ${alt}`}><img src={src} alt={alt} loading="lazy" /></button>)}
+              {BOARDS.map(([src, alt], i) => <button key={src} type="button" className={board === i ? "on" : ""} onClick={() => openBoard(i)} aria-label={`View in preview: ${alt}`}><img src={src} alt={alt} loading="lazy" /></button>)}
             </div>
           </div>
-          <p className="st-fine">Demo businesses. Tap a board to enlarge.</p>
+          <p className="st-fine">Demo businesses. Tap a board to view it in the desktop or mobile preview.</p>
         </div>
       </section>
 
@@ -311,12 +318,6 @@ const Studio = () => {
 
       <footer className="st-foot"><div className="st-wrap"><img src="/logo-horizontal.png" alt="Haven Vertex" /><nav aria-label="Footer"><Link to="/">Back to main website</Link></nav><small>© {new Date().getFullYear()} Haven Vertex. All rights reserved.</small></div></footer>
 
-      {box !== null && (
-        <div className="st-lb" role="dialog" aria-modal="true" aria-label={BOARDS[box][1]} onClick={() => setBox(null)}>
-          <button type="button" className="x" aria-label="Close" onClick={() => setBox(null)}>×</button>
-          <img src={BOARDS[box][0]} alt={BOARDS[box][1]} onClick={(e) => e.stopPropagation()} />
-        </div>
-      )}
       {editMode && (
         <aside className={`st-edit ${panel ? "open" : ""}`} aria-label="Edit theme">
           <button type="button" className="st-edit-h" onClick={() => setPanel((v) => !v)}>✎ Edit theme: {t.name} <span>{panel ? "−" : "+"}</span></button>
