@@ -18,7 +18,7 @@
 .st-btn:disabled{opacity:.6;cursor:wait}
 .st :focus-visible{outline:3px solid var(--vi);outline-offset:3px}
 
-.st-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px max(20px,calc((100% - 1120px)/2));background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.st-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;padding:12px max(20px,calc((100% - 1120px)/2));background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .st-brand img{display:block;height:40px;width:auto}
 .st-nav nav{display:flex;gap:26px;font:500 14px "Inter",sans-serif}
 .st-nav nav a{text-decoration:none;color:var(--mut)}.st-nav nav a:hover{color:var(--pl)}
@@ -190,3 +190,9 @@
 @media (prefers-reduced-motion:reduce){
   .tv-new{animation:none}.tv .rv{animation:none}.tv-ticker span{animation:none}.st *{transition:none!important}
 }
+
+.st-back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 18px;border-radius:999px;border:1.5px solid var(--pl);color:var(--pl)!important;font:600 14px "Inter",sans-serif;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
+.st-back:hover{background:var(--pl);color:#fff!important}
+.st-back .short{display:none}
+.st-nav nav{margin-left:8px}
+@media (max-width:900px){.st-back{padding:0 14px;height:38px}.st-back .long{display:none}.st-back .short{display:inline}}

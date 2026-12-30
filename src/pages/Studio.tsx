@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, FormEvent, MouseEvent, ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "@/hooks/use-toast";
 import { trackLead } from "@/lib/track";
 import { BlobsArt, BottleArt, HouseArt, PlateArt, SolarArt } from "./studioArt";
@@ -169,7 +170,8 @@ const Studio = () => {
   return (
     <div className="st" id="top" style={frame}>
       <header className="st-nav">
-        <a href="#top" onClick={go("top")} className="st-brand"><img src="/logo-horizontal.png" alt="Haven Vertex" /></a>
+        <Link to="/" className="st-brand" aria-label="Haven Vertex main website"><img src="/logo-horizontal.png" alt="Haven Vertex" /></Link>
+        <Link to="/" className="st-back"><span aria-hidden="true">←</span> <span className="long">Back to main website</span><span className="short">Main site</span></Link>
         <button type="button" className="st-burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}><span /><span /></button>
         <nav className={menu ? "open" : ""} aria-label="Studio">{NAV.map(([l, id]) => <a key={id} href={`#${id}`} onClick={go(id)}>{l}</a>)}</nav>
       </header>
@@ -239,7 +241,7 @@ const Studio = () => {
         )}
       </div></section>
 
-      <footer className="st-foot"><div className="st-wrap"><img src="/logo-horizontal.png" alt="Haven Vertex" /><p>Connect. Automate. Elevate.</p><nav aria-label="Footer">{NAV.map(([l, id]) => <a key={id} href={`#${id}`} onClick={go(id)}>{l}</a>)}<a href="/">Main site</a></nav><small>© {new Date().getFullYear()} Haven Vertex. All rights reserved.</small></div></footer>
+      <footer className="st-foot"><div className="st-wrap"><img src="/logo-horizontal.png" alt="Haven Vertex" /><p>Connect. Automate. Elevate.</p><nav aria-label="Footer">{NAV.map(([l, id]) => <a key={id} href={`#${id}`} onClick={go(id)}>{l}</a>)}<Link to="/">Back to main website</Link></nav><small>© {new Date().getFullYear()} Haven Vertex. All rights reserved.</small></div></footer>
     </div>
   );
 };
