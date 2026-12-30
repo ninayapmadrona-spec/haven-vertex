@@ -21,7 +21,7 @@ const SERIFS = ["Fraunces", "Marcellus", "Playfair Display", "Cormorant Garamond
 const stack = (f: string) => `"${f}", ${SERIFS.includes(f) ? "Georgia, serif" : "system-ui, sans-serif"}`;
 const RB: Record<string, string> = { Square: "0px", Soft: "10px", Pill: "999px" };
 
-const THEMES: Theme[] = [
+export const THEMES: Theme[] = [
   { id: "hos", n: "01", name: "Hospitality", who: "Restaurants, cafés, bars, hotels and stays", hf: "Playfair Display", bf: "Montserrat", swatches: ["#f6f1e6", "#556b2f", "#c09a6b", "#3a2f24"], bg: "#f6f1e6", acc: "#556b2f", note: "Warm neutrals, olive and editorial type. Built to make people hungry and book a table.", steps: ["Mood first, with one clear Reserve button.", "The menu reads in seconds. No PDF to download.", "Opening hours and booking sit together."] },
   { id: "cor", n: "02", name: "Corporate & Professional", who: "Consultants, agencies, solar and construction", hf: "Manrope", bf: "Inter", swatches: ["#ffffff", "#0b2545", "#3a6ea5", "#9db4d1"], bg: "#eef2f8", acc: "#0b2545", note: "Navy, white and a clean grid. Built to earn trust quickly and win the enquiry.", steps: ["A clear promise with proof, above the fold.", "Numbers and services are easy to scan.", "One obvious next step: get a quote."] },
   { id: "cre", n: "03", name: "Creative & Lifestyle", who: "Studios, personal brands, beauty and portfolios", hf: "Syne", bf: "Space Grotesk", swatches: ["#fff1e4", "#ff5b3a", "#b79cff", "#ffd23f"], bg: "#fff1e4", acc: "#ff5b3a", note: "Loud colour, expressive type and offbeat layouts. Built to be remembered.", steps: ["Personality first, with the work one scroll away.", "Projects shown big, never buried.", "A friendly nudge to start a conversation."] },
@@ -198,7 +198,7 @@ const KEY = (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) || "f05e4
 const FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;700;800&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Jost:wght@400;500;600&family=Marcellus&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&family=Montserrat:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Lora:wght@500;700&family=DM+Serif+Display&display=swap";
 
 /* ---------- Page ---------- */
-const BOARDS = [
+export const BOARDS = [
   ["/studio/board-2.jpg", "Mesa & Olive: website concept and UI elements"],
   ["/studio/board-1.jpg", "Mesa & Olive: brand styleboard"],
   ["/studio/board-3.jpg", "Olivora Ristorante: brand kit"],
@@ -209,7 +209,8 @@ const JOURNEY = ["Land", "Explore", "Act"];
 const EDIT_KEY = "hv-studio-edits";
 
 const Studio = () => {
-  const [cur, setCur] = useState(0);
+  const startTheme = (() => { try { const i = THEMES.findIndex((x) => x.id === new URLSearchParams(window.location.search).get("theme")); return i < 0 ? 0 : i; } catch { return 0; } })();
+  const [cur, setCur] = useState(startTheme);
   const [prev, setPrev] = useState<number | null>(null);
   const [anim, setAnim] = useState(0);
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
@@ -219,7 +220,7 @@ const Studio = () => {
   const [origin, setOrigin] = useState<[number, number]>([50, 50]);
   const stageRef = useRef<HTMLDivElement>(null);
   const clearT = useRef<number>();
-  const curRef = useRef(0);
+  const curRef = useRef(startTheme);
   const [form, setForm] = useState({ name: "", email: "", business: "", style: "", message: "" });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -336,7 +337,7 @@ const Studio = () => {
         <Link to="/" className="st-brand" aria-label="Haven Vertex main website"><img src="/logo-horizontal.png" alt="Haven Vertex" /></Link>
         <Link to="/" className="st-back"><span aria-hidden="true">←</span> <span className="long">Back to main website</span><span className="short">Main site</span></Link>
         <button type="button" className="st-burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}><span /><span /></button>
-        <nav className={menu ? "open" : ""} aria-label="Studio">{NAV.map(([l, id]) => <a key={id} href={`#${id}`} onClick={go(id)}>{l}</a>)}</nav>
+        <nav className={menu ? "open" : ""} aria-label="Studio">{NAV.map(([l, id]) => <a key={id} href={`#${id}`} onClick={go(id)}>{l}</a>)}<Link to="/studio/book">Booklet</Link></nav>
       </header>
 
       <section className="st-explore" id="ui">
