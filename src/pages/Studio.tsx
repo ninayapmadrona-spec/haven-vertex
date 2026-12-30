@@ -10,7 +10,7 @@ type ThemeId = "hos" | "cor" | "cre" | "eco" | "pro";
 type Theme = { id: ThemeId; n: string; name: string; who: string; hf: string; bf: string; swatches: string[]; bg: string; acc: string; note: string; steps: [string, string, string] };
 type Ov = { bg?: string; fg?: string; acc?: string; acc2?: string; hf?: string; bf?: string; rb?: string };
 const DEF: Record<ThemeId, Required<Pick<Ov, "bg" | "fg" | "acc" | "acc2" | "hf" | "bf">>> = {
-  hos: { bg: "#f4efe6", fg: "#2b2a22", acc: "#5b6b3a", acc2: "#b5603a", hf: "Fraunces", bf: "DM Sans" },
+  hos: { bg: "#f6f1e6", fg: "#3a2f24", acc: "#556b2f", acc2: "#c09a6b", hf: "Playfair Display", bf: "Montserrat" },
   cor: { bg: "#ffffff", fg: "#0b2545", acc: "#0b2545", acc2: "#3a6ea5", hf: "Manrope", bf: "Inter" },
   cre: { bg: "#fff1e4", fg: "#1a1033", acc: "#ff5b3a", acc2: "#b79cff", hf: "Syne", bf: "Space Grotesk" },
   eco: { bg: "#f7f3ef", fg: "#151515", acc: "#a9745b", acc2: "#e8d5c8", hf: "Jost", bf: "Inter" },
@@ -22,7 +22,7 @@ const stack = (f: string) => `"${f}", ${SERIFS.includes(f) ? "Georgia, serif" : 
 const RB: Record<string, string> = { Square: "0px", Soft: "10px", Pill: "999px" };
 
 const THEMES: Theme[] = [
-  { id: "hos", n: "01", name: "Hospitality", who: "Restaurants, cafés, bars, hotels and stays", hf: "Fraunces", bf: "DM Sans", swatches: ["#f4efe6", "#5b6b3a", "#b5603a", "#2b2a22"], bg: "#f4efe6", acc: "#5b6b3a", note: "Warm neutrals, olive and editorial type. Built to make people hungry and book a table.", steps: ["Mood first, with one clear Reserve button.", "The menu reads in seconds. No PDF to download.", "Opening hours and booking sit together."] },
+  { id: "hos", n: "01", name: "Hospitality", who: "Restaurants, cafés, bars, hotels and stays", hf: "Playfair Display", bf: "Montserrat", swatches: ["#f6f1e6", "#556b2f", "#c09a6b", "#3a2f24"], bg: "#f6f1e6", acc: "#556b2f", note: "Warm neutrals, olive and editorial type. Built to make people hungry and book a table.", steps: ["Mood first, with one clear Reserve button.", "The menu reads in seconds. No PDF to download.", "Opening hours and booking sit together."] },
   { id: "cor", n: "02", name: "Corporate & Professional", who: "Consultants, agencies, solar and construction", hf: "Manrope", bf: "Inter", swatches: ["#ffffff", "#0b2545", "#3a6ea5", "#9db4d1"], bg: "#eef2f8", acc: "#0b2545", note: "Navy, white and a clean grid. Built to earn trust quickly and win the enquiry.", steps: ["A clear promise with proof, above the fold.", "Numbers and services are easy to scan.", "One obvious next step: get a quote."] },
   { id: "cre", n: "03", name: "Creative & Lifestyle", who: "Studios, personal brands, beauty and portfolios", hf: "Syne", bf: "Space Grotesk", swatches: ["#fff1e4", "#ff5b3a", "#b79cff", "#ffd23f"], bg: "#fff1e4", acc: "#ff5b3a", note: "Loud colour, expressive type and offbeat layouts. Built to be remembered.", steps: ["Personality first, with the work one scroll away.", "Projects shown big, never buried.", "A friendly nudge to start a conversation."] },
   { id: "eco", n: "04", name: "E-commerce", who: "Online shops, boutiques and product brands", hf: "Jost", bf: "Inter", swatches: ["#f7f3ef", "#151515", "#a9745b", "#e8d5c8"], bg: "#f7f3ef", acc: "#a9745b", note: "Strong product grids and clear buttons. Built to move people from browsing to the bag.", steps: ["The hero product and offer, instantly.", "A grid built for quick comparing.", "Add to bag in a single tap."] },
@@ -35,7 +35,7 @@ const Fake = ({ children, className = "" }: { children: ReactNode; className?: s
 /* ---------- The five theme concepts (demo content only) ---------- */
 const Hospitality = () => (
   <>
-    <header className="tv-nav"><Fake className="tv-logo">Olive &amp; Ember</Fake><nav><Fake>Menu</Fake><Fake>Story</Fake><Fake>Visit</Fake></nav><Fake className="tv-btn">Book a table</Fake></header>
+    <header className="tv-nav"><Fake className="tv-logo">Mesa &amp; Olive</Fake><nav><Fake>Menu</Fake><Fake>Story</Fake><Fake>Visit</Fake></nav><Fake className="tv-btn">Book a table</Fake></header>
     <section className="tv-hero tv-split" data-step="0">
       <div><p className="tv-eyebrow rv" style={d(0)}>Wood-fired kitchen · Wine bar</p><h3 className="tv-h1 rv" style={d(1)}>Slow food, <em>shared</em> tables.</h3><p className="tv-lead rv" style={d(2)}>Seasonal plates from a wood fire, local wine and a room that feels like home.</p><div className="tv-row rv" style={d(3)}><Fake className="tv-btn">Reserve</Fake><Fake className="tv-link">See the menu →</Fake></div></div>
       <div className="tv-arch rv" style={d(2)}><PlateArt /></div>
@@ -104,6 +104,12 @@ const KEY = (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) || "f05e4
 const FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;700;800&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Jost:wght@400;500;600&family=Marcellus&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&family=Montserrat:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Lora:wght@500;700&family=DM+Serif+Display&display=swap";
 
 /* ---------- Page ---------- */
+const BOARDS = [
+  ["/studio/board-2.jpg", "Mesa & Olive: website concept and UI elements"],
+  ["/studio/board-1.jpg", "Mesa & Olive: brand styleboard"],
+  ["/studio/board-3.jpg", "Olivora Ristorante: brand kit"],
+  ["/studio/board-4.jpg", "Terraluna Italian Kitchen: brand kit"],
+];
 const NAV = [["UI", "ui"], ["UX", "ux"], ["Contact", "contact"]];
 const JOURNEY = ["Land", "Explore", "Act"];
 const EDIT_KEY = "hv-studio-edits";
@@ -129,6 +135,7 @@ const Studio = () => {
   });
   const [panel, setPanel] = useState(false);
   const [copied, setCopied] = useState("");
+  const [box, setBox] = useState<number | null>(null);
 
   useEffect(() => {
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = FONTS; document.head.appendChild(l);
@@ -257,7 +264,13 @@ const Studio = () => {
             <span className="sw big" aria-label="Palette">{swatches.map((c) => <i key={c} style={{ background: c }} title={c} />)}</span>
             <a className="st-btn gold" href="#contact" onClick={(e) => { setForm((f) => ({ ...f, style: t.name })); go("contact")(e); }}>I want this style</a>
           </div>
-          <p className="st-fine">Demo businesses. Illustrations stand in for photography.</p>
+          <div className="st-coll">
+            <p className="st-eyebrow">Design collection · Vol. 01</p>
+            <div className="st-boards">
+              {BOARDS.map(([src, alt], i) => <button key={src} type="button" onClick={() => setBox(i)} aria-label={`Open: ${alt}`}><img src={src} alt={alt} loading="lazy" /></button>)}
+            </div>
+          </div>
+          <p className="st-fine">Demo businesses. Tap a board to enlarge.</p>
         </div>
       </section>
 
@@ -298,6 +311,12 @@ const Studio = () => {
 
       <footer className="st-foot"><div className="st-wrap"><img src="/logo-horizontal.png" alt="Haven Vertex" /><nav aria-label="Footer"><Link to="/">Back to main website</Link></nav><small>© {new Date().getFullYear()} Haven Vertex. All rights reserved.</small></div></footer>
 
+      {box !== null && (
+        <div className="st-lb" role="dialog" aria-modal="true" aria-label={BOARDS[box][1]} onClick={() => setBox(null)}>
+          <button type="button" className="x" aria-label="Close" onClick={() => setBox(null)}>×</button>
+          <img src={BOARDS[box][0]} alt={BOARDS[box][1]} onClick={(e) => e.stopPropagation()} />
+        </div>
+      )}
       {editMode && (
         <aside className={`st-edit ${panel ? "open" : ""}`} aria-label="Edit theme">
           <button type="button" className="st-edit-h" onClick={() => setPanel((v) => !v)}>✎ Edit theme: {t.name} <span>{panel ? "−" : "+"}</span></button>
